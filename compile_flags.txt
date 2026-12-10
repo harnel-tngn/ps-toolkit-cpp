@@ -1,0 +1,3 @@
+-std=gnu++26
+-Wall
+-Wextra
