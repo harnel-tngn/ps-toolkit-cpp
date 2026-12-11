@@ -8,5 +8,6 @@ IncludeCategories:
   - Regex: '^".*"'
     Priority: 2
 IndentWidth: 4
+InsertNewlineAtEOF: true
 SortIncludes: CaseSensitive
 RequiresClausePosition: SingleLine
