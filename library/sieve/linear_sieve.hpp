@@ -59,8 +59,8 @@ template <int32_t N, multiplicative_function F = multiplicative::empty> struct l
                 } else {
                     if (_eval_multiplicative()) {
                         _spf_info[mult] = {1, prime};
-                        _mult_table[mult] = _mult_function.merge(_mult_table[curr],
-                                                                 _mult_function.at_prime_power(prime, 1, prime));
+                        _mult_table[mult] =
+                            _mult_function.merge(_mult_table[curr], _mult_function.at_prime_power(prime, 1, prime));
                     }
                 }
             }
