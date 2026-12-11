@@ -9,3 +9,4 @@ IncludeCategories:
     Priority: 2
 IndentWidth: 4
 SortIncludes: CaseSensitive
+RequiresClausePosition: SingleLine
