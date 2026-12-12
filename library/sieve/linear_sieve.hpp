@@ -74,7 +74,7 @@ template <int32_t N, multiplicative_function F = multiplicative::empty> struct l
     linear_sieve() requires(_eval_multiplicative()) : _spf(1 + N), _spf_info(1 + N), _mult_table(1 + N) {
         _build();
     }
-    linear_sieve(F multiplicative_function) requires(_eval_multiplicative())
+    explicit linear_sieve(F multiplicative_function) requires(_eval_multiplicative())
         : _spf(1 + N), _spf_info(1 + N), _mult_table(1 + N), _mult_function(multiplicative_function) {
         _build();
     }
