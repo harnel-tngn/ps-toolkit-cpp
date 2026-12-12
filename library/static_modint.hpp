@@ -13,9 +13,9 @@ template <int32_t MOD> struct static_modint_i32 {
     }
 
   public:
-    static_modint_i32() {
+    static_modint_i32() : _value(0) {
     }
-    static_modint_i32(int64_t x) {
+    explicit static_modint_i32(int64_t x) {
         _value = reduce(x);
     }
 
@@ -42,9 +42,9 @@ template <int64_t MOD> struct static_modint_i64 {
     }
 
   public:
-    static_modint_i64() {
+    static_modint_i64() : _value(0) {
     }
-    static_modint_i64(int64_t x) {
+    explicit static_modint_i64(int64_t x) {
         _value = reduce(x);
     }
 
