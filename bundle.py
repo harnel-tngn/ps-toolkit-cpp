@@ -28,7 +28,7 @@ def bundle(path: Path, included=None, lines=None):
             lines.append(line)
             continue
 
-        target = path.parent / m.group(1)
+        target = Path(m.group(1))
 
         if not target.is_file():
             sys.exit(f'bundle: {path}: cannot find "{m.group(1)}"')

@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <vector>
 
-#include "multiplicative_function.hpp"
+#include "library/sieve/multiplicative_function.hpp"
 
 template <int32_t N, multiplicative_function F = multiplicative::empty> struct linear_sieve {
   private:
