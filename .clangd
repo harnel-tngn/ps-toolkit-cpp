@@ -1,3 +1,14 @@
 Diagnostics:
   UnusedIncludes: Strict
   MissingIncludes: Strict
+  ClangTidy:
+    Add:
+      - bugprone-implicit-widening-of-multiplication-result
+      - bugprone-sizeof-expression
+      - bugprone-too-small-loop-variable
+      - bugprone-integer-division
+      - bugprone-use-after-move
+      - google-explicit-constructor
+      - cppcoreguidelines-pro-type-member-init
+      - performance-unnecessary-value-param
+      - readability-make-member-function-const
