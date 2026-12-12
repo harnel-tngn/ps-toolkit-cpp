@@ -9,7 +9,16 @@
             "args": [],
             "cwd": "${workspaceFolder}",
             "MIMode": "gdb",
-            "preLaunchTask": "build-debug"
+            "preLaunchTask": "build-debug",
+            "setupCommands": [
+                {
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "text": "set print elements 1000"
+                }
+            ]
         }
     ]
 }
