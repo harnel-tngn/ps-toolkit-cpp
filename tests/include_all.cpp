@@ -1,4 +1,5 @@
 #include "library/custom_io.hpp"
+#include "library/dsu/union_find.hpp"
 #include "library/op/commutative.hpp"
 #include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
