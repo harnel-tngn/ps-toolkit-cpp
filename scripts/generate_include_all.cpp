@@ -1,4 +1,5 @@
 #include <iostream>
+#include <ostream>
 #include <string>
 
 using std::cin, std::cout;
@@ -10,7 +11,7 @@ int main() {
         if (s.empty())
             continue;
 
-        cout << "#include \"" << s << "\"\n";
+        cout << "#include \"" << s << "\"" << std::endl;
     }
 
     return 0;

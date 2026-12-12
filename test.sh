@@ -1,7 +1,13 @@
-g++ -std=gnu++26 scripts/generate_include_all.cpp -o obj/generate_include_all.o
-find library -name *.hpp | obj/generate_include_all.o > tests/include_all.cpp
-g++ -std=gnu++26 -I. -g -c -O0 -Wall -Wextra -Wsign-conversion tests/include_all.cpp -o obj/include_all.o
-g++ -std=gnu++26 -I. -g -c -O0 -Wall -Wextra -Wsign-conversion tests/concept_checks.cpp -o obj/concept_checks.o
+#!/usr/bin/env bash
+set -euo pipefail
 
-g++ -std=gnu++26 -I. -g -O0 -Wall -Wextra -Wsign-conversion main.cpp -o obj/main_rel.o
-g++ -std=gnu++26 -I. -g -O0 -Wall -Wextra -Wsign-conversion -DHARNEL_DEBUG main.cpp -o obj/main_dbg.o
+g++ @compile_flags.txt scripts/generate_include_all.cpp -o obj/generate_include_all.o
+find library -name '*.hpp' | sort | obj/generate_include_all.o > tests/include_all.cpp
+g++ @compile_flags.txt tests/include_all.cpp -c -o obj/include_all.o
+g++ @compile_flags.txt tests/concept_checks.cpp -c -o obj/concept_checks.o
+
+g++ @compile_flags.txt main.cpp -UHARNEL_DEBUG -o obj/main_rel.o
+g++ @compile_flags.txt main.cpp -o obj/main_dbg.o
+
+obj/bundle.o main.cpp main.standalone.cpp
+g++ @compile_flags.txt main.standalone.cpp  -o obj/standalone.o

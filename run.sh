@@ -1,2 +1,6 @@
-python3 scripts/bundle.py main.cpp > main.standalone.cpp
-g++ -std=gnu++26 -I. -g -O0 -fsanitize=undefined -D_GLIBCXX_DEBUG -DHARNEL_DEBUG -Wall -Wextra -Wsign-conversion main.cpp -o obj/main.o
+#!/usr/bin/env bash
+set -euo pipefail
+
+g++ @compile_flags.txt scripts/bundle.cpp -o obj/bundle.o
+g++ @compile_flags.txt -DHARNEL_DEBUG main.cpp -o obj/main.o
+obj/bundle.o main.cpp main.standalone.cpp
