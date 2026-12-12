@@ -43,6 +43,13 @@ struct rolling_hash {
         _count--;
     }
 
+    void clear() {
+        _count = 0;
+        _bias = 0;
+        _hash_psum.clear();
+        _hash_psum.push_back({});
+    }
+
     hash_type get_hash() {
         return get_hash(0, _count);
     }
