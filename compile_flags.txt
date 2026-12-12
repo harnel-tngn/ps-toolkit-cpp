@@ -1,5 +1,6 @@
 -std=gnu++26
 -Wall
 -Wextra
+-Wsign-conversion
 -I.
 -DHARNEL_DEBUG
