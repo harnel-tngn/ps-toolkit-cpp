@@ -3,5 +3,8 @@
         "editor.defaultFormatter": "xaver.clang-format",
         "editor.formatOnSave": true
     },
-    "chat.disableAIFeatures": true
+    "chat.disableAIFeatures": true,
+    "files.readonlyInclude": {
+        "main.standalone.cpp": true
+    }
 }
