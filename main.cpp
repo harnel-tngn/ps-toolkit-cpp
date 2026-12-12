@@ -1,3 +1,5 @@
+#include "library/pragma.hpp"
+
 #include <cstdint>
 #include <ostream>
 

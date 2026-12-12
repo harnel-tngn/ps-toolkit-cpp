@@ -3,6 +3,7 @@
 #include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
 #include "library/op/operations.hpp"
+#include "library/pragma.hpp"
 #include "library/random_helper.hpp"
 #include "library/rolling_hash/rolling_hash.hpp"
 #include "library/rolling_hash/single_hash.hpp"
