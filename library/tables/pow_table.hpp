@@ -23,6 +23,6 @@ template <typename T> struct pow_table {
             _powinv.push_back(_powinv.back() * _inv);
         }
 
-        return index > 0 ? _pow[index] : _powinv[-index];
+        return index > 0 ? _pow[(size_t)index] : _powinv[(size_t)(-index)];
     }
 };

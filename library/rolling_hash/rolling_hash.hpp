@@ -48,6 +48,6 @@ struct rolling_hash {
     }
     hash_type get_hash(int32_t st_incl, int32_t ed_excl) {
         assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= _count);
-        return single_hash::shift_hash(_hash_psum[ed_excl] - _hash_psum[st_incl], -(_bias + st_incl));
+        return single_hash::shift_hash(_hash_psum[(size_t)ed_excl] - _hash_psum[(size_t)st_incl], -(_bias + st_incl));
     }
 };
