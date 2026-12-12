@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -7,8 +8,11 @@
 #include <limits>
 #include <type_traits>
 
+#include "library/number_theory/miller_rabin.hpp"
+
 template <int64_t MOD> struct static_modint {
   private:
+    constexpr static bool _is_mod_prime = miller_rabin::is_prime(MOD);
     using value_type = typename decltype([] {
         static_assert(MOD >= 0, "MOD is non-positive");
         if constexpr (MOD <= std::numeric_limits<int32_t>::max())
@@ -75,7 +79,8 @@ template <int64_t MOD> struct static_modint {
         return l;
     }
 
-    static_modint<MOD> inv() {
+    static_modint<MOD> inv() requires(_is_mod_prime) {
+        assert(_value != 0);
         return pow(MOD - 2);
     }
 
