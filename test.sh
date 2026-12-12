@@ -1,0 +1,1 @@
+g++ -std=gnu++26 -I. -g -c -O0 -fsanitize=undefined -D_GLIBCXX_DEBUG tests/concept_checks.cpp

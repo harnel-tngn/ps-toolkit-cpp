@@ -24,7 +24,6 @@ struct empty {
         return false;
     }
 };
-static_assert(multiplicative_function<empty>);
 
 struct totient {
     using value_type = int32_t;
@@ -38,7 +37,6 @@ struct totient {
         return power / prime * (prime - 1);
     }
 };
-static_assert(multiplicative_function<totient>);
 
 struct divisor_count {
     using value_type = int32_t;
@@ -52,6 +50,5 @@ struct divisor_count {
         return 1 + exponent;
     }
 };
-static_assert(multiplicative_function<divisor_count>);
 
 } // namespace multiplicative
