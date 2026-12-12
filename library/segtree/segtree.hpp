@@ -79,21 +79,19 @@ template <int32_t N, monoid_like TOp> struct segtree {
         assert(0 <= idx && idx < N);
         return _tree[_leaf_mask | idx];
     }
-    element_type query_range(int stIncl, int edExcl) {
-        assert(0 <= stIncl && stIncl < N);
-        assert(0 <= edExcl && edExcl <= N);
-        assert(stIncl <= edExcl);
+    element_type query_range(int st_incl, int ed_excl) {
+        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= N);
 
-        if (stIncl == edExcl)
+        if (st_incl == ed_excl)
             return TOp::identity();
-        if (stIncl + 1 == edExcl)
-            return query_point(stIncl);
+        if (st_incl + 1 == ed_excl)
+            return query_point(st_incl);
 
         element_type agg_left = TOp::identity();
         element_type agg_right = TOp::identity();
 
-        auto left = _leaf_mask | stIncl;
-        auto right = _leaf_mask | (edExcl - 1);
+        auto left = _leaf_mask | st_incl;
+        auto right = _leaf_mask | (ed_excl - 1);
 
         while (left <= right) {
             if ((left & 1) == 1)
