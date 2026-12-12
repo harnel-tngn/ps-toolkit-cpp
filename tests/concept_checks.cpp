@@ -7,6 +7,11 @@
 #include "library/segtree/segtree.hpp"
 #include "library/segtree/segtree_like.hpp"
 #include "library/sieve/multiplicative_function.hpp"
+#include "library/static_modint.hpp"
+
+template struct static_modint<PRIME_998244353>;
+template struct static_modint<PRIME_10_POW_9_PLUS_7>;
+template struct static_modint<MERSENNE_61>;
 
 static_assert(multiplicative_function<multiplicative::empty>);
 static_assert(multiplicative_function<multiplicative::totient>);

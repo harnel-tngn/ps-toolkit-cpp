@@ -1,94 +1,103 @@
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <iostream>
+#include <limits>
 #include <type_traits>
 
-template <int32_t MOD> struct static_modint_i32 {
-  protected:
-    int32_t _value;
+template <int64_t MOD> struct static_modint {
+  private:
+    using value_type = typename decltype([] {
+        static_assert(MOD >= 0, "MOD is non-positive");
+        if constexpr (MOD <= std::numeric_limits<int32_t>::max())
+            return std::type_identity<uint32_t>();
+        else if constexpr (MOD <= std::numeric_limits<int64_t>::max())
+            return std::type_identity<uint64_t>();
+        else
+            static_assert(false, "Size unsupported");
+    }())::type;
+    using doublesize_type = typename decltype([] {
+        static_assert(MOD >= 0, "MOD is non-positive");
+        if constexpr (MOD <= std::numeric_limits<int32_t>::max())
+            return std::type_identity<uint64_t>();
+        else if constexpr (MOD <= std::numeric_limits<int64_t>::max())
+            return std::type_identity<__uint128_t>();
+        else
+            static_assert(false, "Size unsupported");
+    }())::type;
 
-    static int32_t reduce(int64_t x) {
-        return ((x % MOD) + MOD) % MOD;
-    }
+    value_type _value;
 
   public:
-    static_modint_i32() : _value(0) {
+    static_modint() : _value(0) {
     }
-    explicit static_modint_i32(int64_t x) {
+    explicit static_modint(int64_t x) {
         _value = reduce(x);
     }
+    static value_type reduce(int64_t x) {
+        x %= MOD;
+        if (x < 0)
+            x += MOD;
+        return (value_type)x;
+    }
 
-    static_modint_i32<MOD> &operator+=(const static_modint_i32<MOD> &x) {
-        this->_value = (int32_t)(((int64_t)this->_value + x._value) % MOD);
+    static_modint<MOD> &operator+=(const static_modint<MOD> &x) {
+        doublesize_type v = this->_value + x._value;
+        if (v >= MOD)
+            v -= MOD;
+        this->_value = (value_type)v;
         return *this;
     }
-    static_modint_i32<MOD> &operator-=(const static_modint_i32<MOD> &x) {
-        this->_value = (int32_t)(((int64_t)this->_value - x._value + MOD) % MOD);
-        return *this;
-    }
-    static_modint_i32<MOD> &operator*=(const static_modint_i32<MOD> &x) {
-        this->_value = (int32_t)(((int64_t)this->_value * x._value) % MOD);
-        return *this;
-    }
-};
-
-template <int64_t MOD> struct static_modint_i64 {
-  protected:
-    int64_t _value;
-
-    static int64_t reduce(int64_t x) {
-        return (int64_t)(((__int128_t)(x % MOD) + MOD) % MOD);
-    }
-
-  public:
-    static_modint_i64() : _value(0) {
-    }
-    explicit static_modint_i64(int64_t x) {
-        _value = reduce(x);
-    }
-
-    static_modint_i64<MOD> &operator+=(const static_modint_i64<MOD> &x) {
-        this->_value = (int64_t)(((uint64_t)this->_value + x._value) % MOD);
-        return *this;
-    }
-    static_modint_i64<MOD> &operator-=(const static_modint_i64<MOD> &x) {
-        this->_value = (int64_t)(((uint64_t)this->_value - x._value + MOD) % MOD);
-        return *this;
-    }
-    static_modint_i64<MOD> &operator*=(const static_modint_i64<MOD> &x) {
-        this->_value = (int64_t)(((__int128_t)this->_value * x._value) % MOD);
-        return *this;
-    }
-};
-
-template <auto mod> auto pick_impl_type() {
-    if constexpr (sizeof(decltype(mod)) <= 4)
-        return std::type_identity<static_modint_i32<mod>>();
-    else if constexpr (sizeof(decltype(mod)) == 8)
-        return std::type_identity<static_modint_i64<mod>>();
-    else
-        static_assert(false, "Size unsupported");
-}
-
-template <auto MOD> using impl_type = typename decltype(pick_impl_type<MOD>())::type;
-
-template <auto MOD> struct static_modint : impl_type<MOD> {
-  public:
-    using impl_type<MOD>::impl_type;
-
     friend static_modint<MOD> operator+(static_modint<MOD> l, const static_modint<MOD> &r) {
         l += r;
         return l;
+    }
+    static_modint<MOD> &operator-=(const static_modint<MOD> &x) {
+        doublesize_type v = this->_value + ((value_type)MOD - x._value);
+        if (v >= MOD)
+            v -= MOD;
+        this->_value = (value_type)v;
+        return *this;
     }
     friend static_modint<MOD> operator-(static_modint<MOD> l, const static_modint<MOD> &r) {
         l -= r;
         return l;
     }
+    static_modint<MOD> &operator*=(const static_modint<MOD> &x) {
+        doublesize_type v = ((doublesize_type)this->_value * x._value) % MOD;
+        this->_value = (value_type)v;
+        return *this;
+    }
     friend static_modint<MOD> operator*(static_modint<MOD> l, const static_modint<MOD> &r) {
         l *= r;
         return l;
     }
+
+    static_modint<MOD> inv() {
+        return pow(MOD - 2);
+    }
+
+    static_modint<MOD> pow(uint64_t exp) {
+        auto result = static_modint<MOD>(1);
+        auto this_pow = *this;
+        while (exp > 0) {
+            if (exp % 2 == 1)
+                result *= this_pow;
+
+            this_pow *= this_pow;
+            exp /= 2;
+        }
+
+        return result;
+    }
+
+    value_type value() const {
+        return _value;
+    }
+
+    auto operator<=>(const static_modint<MOD> &rhs) const = default;
 
     friend std::istream &operator>>(std::istream &is, static_modint<MOD> &p) {
         int64_t val;
@@ -100,3 +109,13 @@ template <auto MOD> struct static_modint : impl_type<MOD> {
         return os << p._value;
     }
 };
+
+template <auto MOD> struct std::hash<static_modint<MOD>> {
+    size_t operator()(const static_modint<MOD> &x) const noexcept {
+        return (size_t)x.value();
+    }
+};
+
+constexpr static int64_t PRIME_998244353 = 998'244'353;
+constexpr static int64_t PRIME_10_POW_9_PLUS_7 = 1'000'000'007;
+constexpr static int64_t MERSENNE_61 = (1LL << 61) - 1;
