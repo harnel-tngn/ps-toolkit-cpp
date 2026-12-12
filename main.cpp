@@ -1,7 +1,8 @@
 #include <cstdint>
-#include <iostream>
+#include <ostream>
 
-using std::cin, std::cout;
+#include "library/custom_io.hpp"
+
 using ll = int64_t;
 using ull = uint64_t;
 
@@ -9,15 +10,7 @@ void solve() {
 }
 
 int main() {
-    cin.tie(nullptr);
-    cout.tie(nullptr);
-    std::ios_base::sync_with_stdio(false);
-
     solve();
-
-#ifndef ONLINE_JUDGE
-    cout << std::endl << std::endl;
-#endif
-
+    cerr << std::endl << "End of Program";
     return 0;
 }

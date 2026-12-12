@@ -1,1 +1,3 @@
-g++ -std=gnu++26 -I. -g -c -O0 -fsanitize=undefined -D_GLIBCXX_DEBUG tests/concept_checks.cpp
+g++ -std=gnu++26 -I. -g -c -O0 tests/concept_checks.cpp
+g++ -std=gnu++26 -I. -g -O0 -Wall -Wextra main.cpp -o main.o
+g++ -std=gnu++26 -I. -g -O0 -DHARNEL_DEBUG -Wall -Wextra main.cpp -o main.o
