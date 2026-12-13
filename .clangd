@@ -8,7 +8,9 @@ Diagnostics:
       - bugprone-too-small-loop-variable
       - bugprone-integer-division
       - bugprone-use-after-move
+      - bugprone-narrowing-conversions
       - google-explicit-constructor
       - cppcoreguidelines-pro-type-member-init
       - performance-unnecessary-value-param
       - readability-make-member-function-const
+      - readability-implicit-bool-conversion
