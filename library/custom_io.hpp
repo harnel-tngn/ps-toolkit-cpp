@@ -1,7 +1,9 @@
 #pragma once
 
+#include <concepts>
 #include <iostream>
 #include <ostream>
+#include <type_traits>
 
 struct custom_istream {
     custom_istream() {
@@ -61,6 +63,15 @@ struct custom_ostream_debug {
         } else {
             std::cerr << "\033[31m" << fun << "\033[0m";
         }
+#endif
+        return os;
+    }
+
+    template <std::invocable F>
+    friend custom_ostream_debug &operator<<(custom_ostream_debug &os, [[maybe_unused]] F &&fun) {
+        static_assert(!std::is_void_v<std::invoke_result_t<F>>);
+#ifdef HARNEL_DEBUG
+        os << fun();
 #endif
         return os;
     }
