@@ -1,3 +1,4 @@
+#include "library/container/circular_deque.hpp"
 #include "library/custom_io.hpp"
 #include "library/dsu/union_find.hpp"
 #include "library/number_theory/miller_rabin.hpp"
