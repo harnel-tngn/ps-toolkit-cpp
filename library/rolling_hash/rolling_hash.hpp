@@ -3,15 +3,19 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
-#include <deque>
+#include <ranges>
+#include <string>
 
+#include "library/container/circular_deque.hpp"
 #include "library/rolling_hash/single_hash.hpp"
 #include "library/static_modint.hpp"
 
 struct rolling_hash {
-  private:
+  public:
     using hash_type = single_hash::hash_type;
-    std::deque<hash_type> _hash_psum;
+
+  private:
+    circular_deque<hash_type> _hash_psum;
     int32_t _count;
     int32_t _bias;
 
@@ -49,12 +53,23 @@ struct rolling_hash {
         _hash_psum.clear();
         _hash_psum.push_back({});
     }
+    int32_t size() const {
+        return _count;
+    }
 
-    hash_type get_hash() {
+    hash_type get_hash() const {
         return get_hash(0, _count);
     }
-    hash_type get_hash(int32_t st_incl, int32_t ed_excl) {
+    hash_type get_hash(int32_t st_incl, int32_t ed_excl) const {
         assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= _count);
         return single_hash::shift_hash(_hash_psum[(size_t)ed_excl] - _hash_psum[(size_t)st_incl], -(_bias + st_incl));
+    }
+
+    static hash_type get_hash(std::string &s) {
+        single_hash::hash_type hash;
+        for (auto [i, ch] : s | std::views::enumerate)
+            hash += single_hash::eval_hash(ch, i);
+
+        return hash;
     }
 };
