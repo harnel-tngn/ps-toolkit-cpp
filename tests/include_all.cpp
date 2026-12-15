@@ -11,6 +11,7 @@
 #include "library/pragma.hpp"
 #include "library/random_helper.hpp"
 #include "library/range_checks.hpp"
+#include "library/rolling_hash/reversible_rolling_hash.hpp"
 #include "library/rolling_hash/rolling_hash.hpp"
 #include "library/rolling_hash/single_hash.hpp"
 #include "library/segtree/segtree.hpp"
@@ -19,3 +20,4 @@
 #include "library/sieve/multiplicative_function.hpp"
 #include "library/static_modint.hpp"
 #include "library/tables/pow_table.hpp"
+#include "library/tables/static_pow_table.hpp"
