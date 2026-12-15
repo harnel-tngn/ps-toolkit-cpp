@@ -1,4 +1,5 @@
 #include "library/container/circular_deque.hpp"
+#include "library/container/ndvector.hpp"
 #include "library/custom_io.hpp"
 #include "library/dsu/union_find.hpp"
 #include "library/number_theory/miller_rabin.hpp"
@@ -9,6 +10,7 @@
 #include "library/op/operations.hpp"
 #include "library/pragma.hpp"
 #include "library/random_helper.hpp"
+#include "library/range_checks.hpp"
 #include "library/rolling_hash/rolling_hash.hpp"
 #include "library/rolling_hash/single_hash.hpp"
 #include "library/segtree/segtree.hpp"
