@@ -76,7 +76,7 @@ template <typename T> struct circular_deque {
         _count--;
     }
 
-    size_t size() {
+    size_t size() const {
         return _count;
     }
 
