@@ -48,7 +48,7 @@ template <int64_t MOD> struct static_modint {
     }
 
     static_modint<MOD> &operator+=(const static_modint<MOD> &x) {
-        doublesize_type v = this->_value + x._value;
+        value_type v = this->_value + x._value;
         if (v >= MOD)
             v -= MOD;
         this->_value = (value_type)v;
@@ -59,7 +59,7 @@ template <int64_t MOD> struct static_modint {
         return l;
     }
     static_modint<MOD> &operator-=(const static_modint<MOD> &x) {
-        doublesize_type v = this->_value + ((value_type)MOD - x._value);
+        value_type v = this->_value + ((value_type)MOD - x._value);
         if (v >= MOD)
             v -= MOD;
         this->_value = (value_type)v;
