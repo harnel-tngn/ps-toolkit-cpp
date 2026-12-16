@@ -1,28 +1,10 @@
 #pragma once
 
+#include <concepts>
 #include <cstdint>
-#include <cstdlib>
-#include <vector>
 
-template <typename T> struct pow_table {
-  private:
-    T _base;
-    T _inv;
-    std::vector<T> _pow;
-    std::vector<T> _powinv;
-
-  public:
-    pow_table(T base, T inv) : _base(base), _inv(inv) {
-        _pow.push_back((T)1);
-        _powinv.push_back((T)1);
-    }
-
-    T pow(int32_t index) {
-        while ((int32_t)_pow.size() <= std::abs(index)) {
-            _pow.push_back(_pow.back() * _base);
-            _powinv.push_back(_powinv.back() * _inv);
-        }
-
-        return index > 0 ? _pow[(size_t)index] : _powinv[(size_t)(-index)];
-    }
+template <typename T, typename TElement>
+concept pow_table = requires(T table, TElement e, int32_t i) {
+    { T(e, e) } -> std::same_as<T>;
+    { table.pow(i) } -> std::same_as<TElement>;
 };
