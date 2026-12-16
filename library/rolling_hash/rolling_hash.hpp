@@ -35,7 +35,7 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
     rolling_hash_impl() : _bias(0) {
         _hash_dual.push_back({});
     }
-    explicit rolling_hash_impl(int32_t capacity) : _bias(0), _hash_dual(capacity) {
+    explicit rolling_hash_impl(int32_t capacity) : _bias(0), _hash_dual(1 + capacity) {
         _hash_dual.push_back({});
     }
 
