@@ -1,5 +1,6 @@
 #include <cstdint>
 
+#include "library/modint/static_modint.hpp"
 #include "library/op/commutative.hpp"
 #include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
@@ -7,7 +8,6 @@
 #include "library/segtree/segtree.hpp"
 #include "library/segtree/segtree_like.hpp"
 #include "library/sieve/multiplicative_function.hpp"
-#include "library/static_modint.hpp"
 
 template struct static_modint<PRIME_998244353>;
 template struct static_modint<PRIME_10_POW_9_PLUS_7>;

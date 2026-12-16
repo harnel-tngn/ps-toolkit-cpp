@@ -7,8 +7,8 @@
 #include <string>
 
 #include "library/container/circular_deque.hpp"
+#include "library/modint/static_modint.hpp"
 #include "library/rolling_hash/single_hash.hpp"
-#include "library/static_modint.hpp"
 
 struct rolling_hash {
   public:

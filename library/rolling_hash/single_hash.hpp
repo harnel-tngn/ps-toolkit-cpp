@@ -2,8 +2,8 @@
 
 #include <cstdint>
 
+#include "library/modint/static_modint.hpp"
 #include "library/random_helper.hpp"
-#include "library/static_modint.hpp"
 #include "library/tables/pow_table.hpp"
 
 struct single_hash {
