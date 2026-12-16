@@ -8,9 +8,8 @@
 #include "library/container/circular_deque.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/random_helper.hpp"
-#include "library/tables/dynamic_pow_table.hpp"
 #include "library/tables/pow_table.hpp"
-#include "library/tables/static_pow_table.hpp"
+#include "library/tables/twostep_pow_table.hpp"
 
 template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_impl {
   public:
@@ -120,4 +119,4 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
     }
 };
 
-struct rolling_hash : rolling_hash_impl<dynamic_pow_table<static_modint<MERSENNE_61>>> {};
+struct rolling_hash : rolling_hash_impl<twostep_pow_table<static_modint<MERSENNE_61>, 12>> {};
