@@ -3,73 +3,121 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
-#include <ranges>
 #include <string>
 
 #include "library/container/circular_deque.hpp"
 #include "library/modint/static_modint.hpp"
-#include "library/rolling_hash/single_hash.hpp"
+#include "library/random_helper.hpp"
+#include "library/tables/dynamic_pow_table.hpp"
+#include "library/tables/pow_table.hpp"
+#include "library/tables/static_pow_table.hpp"
 
-struct rolling_hash {
+template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_impl {
   public:
-    using hash_type = single_hash::hash_type;
+    using hash_type = static_modint<MERSENNE_61>;
 
   private:
-    circular_deque<hash_type> _hash_psum;
-    int32_t _count;
+    static inline TPowTable _powtable = [] {
+        auto base = (hash_type)random_helper.int64(1LL << 32, MERSENNE_61);
+        auto inv = base.inv();
+        TPowTable table(base, inv);
+        return table;
+    }();
+
+    struct hash_pair {
+        hash_type forward;
+        hash_type backward;
+    };
+
+    circular_deque<hash_pair> _hash_dual;
     int32_t _bias;
 
   public:
-    rolling_hash() : _count(0), _bias(0) {
-        _hash_psum.push_back({});
+    rolling_hash_impl() : _bias(0) {
+        _hash_dual.push_back({});
     }
 
-    void push_front(int64_t x) {
+    void push_front(const int64_t x) {
         _bias--;
-        auto hash = _hash_psum.front() - single_hash::eval_hash(x, _bias);
-        _hash_psum.push_front(hash);
-        _count++;
+        auto index = _bias;
+        auto &[forward, backward] = _hash_dual.front();
+        auto val = hash_type(x + MERSENNE_61 / 2);
+        _hash_dual.push_front({
+            forward - val * _powtable.pow(index),
+            backward - val * _powtable.pow(-index),
+        });
     }
-    void push_back(int64_t x) {
-        auto hash = _hash_psum.back() + single_hash::eval_hash(x, _count + _bias);
-        _hash_psum.push_back(hash);
-        _count++;
+    void push_back(const int64_t x) {
+        auto index = size() + _bias;
+        auto &[forward, backward] = _hash_dual.back();
+        auto val = hash_type(x + MERSENNE_61 / 2);
+        _hash_dual.push_back({
+            forward + val * _powtable.pow(index),
+            backward + val * _powtable.pow(-index),
+        });
     }
     void pop_front() {
-        assert(_count > 0);
+        assert(size() > 0);
         _bias++;
-        _hash_psum.pop_front();
-        _count--;
+        _hash_dual.pop_front();
     }
     void pop_back() {
-        assert(_count > 0);
-        _hash_psum.pop_back();
-        _count--;
+        assert(size() > 0);
+        _hash_dual.pop_back();
+    }
+
+    template <size_t SIZE> void push_back(const char (&s)[SIZE]) {
+        assert(s[SIZE - 1] == 0);
+        for (size_t idx = 0; idx < SIZE - 1; idx++)
+            push_back(s[idx]);
+    }
+    void push_back(const std::string &s) {
+        for (auto ch : s)
+            push_back(ch);
     }
 
     void clear() {
-        _count = 0;
         _bias = 0;
-        _hash_psum.clear();
-        _hash_psum.push_back({});
+        _hash_dual.clear();
+        _hash_dual.push_back({});
     }
     int32_t size() const {
-        return _count;
+        return _hash_dual.size() - 1;
     }
 
     hash_type get_hash() const {
-        return get_hash(0, _count);
+        return get_hash(0, size());
     }
     hash_type get_hash(int32_t st_incl, int32_t ed_excl) const {
-        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= _count);
-        return single_hash::shift_hash(_hash_psum[(size_t)ed_excl] - _hash_psum[(size_t)st_incl], -(_bias + st_incl));
+        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= size());
+        auto psum = _hash_dual[(size_t)ed_excl].forward - _hash_dual[(size_t)st_incl].forward;
+        psum *= _powtable.pow(-(st_incl + _bias));
+        return psum;
+    }
+    hash_type get_hash_reverse() const {
+        return get_hash_reverse(0, size());
+    }
+    hash_type get_hash_reverse(int32_t st_incl, int32_t ed_excl) const {
+        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= size());
+        auto psum = _hash_dual[(size_t)ed_excl].backward - _hash_dual[(size_t)st_incl].backward;
+        psum *= _powtable.pow((ed_excl - 1) + _bias);
+        return psum;
     }
 
-    static hash_type get_hash(std::string &s) {
-        single_hash::hash_type hash;
-        for (auto [i, ch] : s | std::views::enumerate)
-            hash += single_hash::eval_hash(ch, i);
+    bool is_equal(int32_t st_incl_l, int32_t ed_excl_l, int32_t st_incl_r, int32_t ed_excl_r) const {
+        assert(0 <= st_incl_l && st_incl_l <= ed_excl_l && ed_excl_l <= size());
+        assert(0 <= st_incl_r && st_incl_r <= ed_excl_r && ed_excl_r <= size());
+        auto psum_l = _hash_dual[(size_t)ed_excl_l].forward - _hash_dual[(size_t)st_incl_l].forward;
+        auto psum_r = _hash_dual[(size_t)ed_excl_r].forward - _hash_dual[(size_t)st_incl_r].forward;
+        return psum_l * _powtable.pow(-st_incl_l + st_incl_r) == psum_r;
+    }
 
-        return hash;
+    bool is_palindrome(int32_t st_incl, int32_t ed_excl) const {
+        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= size());
+        auto psum_forward = _hash_dual[(size_t)ed_excl].forward - _hash_dual[(size_t)st_incl].forward;
+        auto psum_backward = _hash_dual[(size_t)ed_excl].backward - _hash_dual[(size_t)st_incl].backward;
+        return psum_forward * _powtable.pow(-st_incl - 2 * _bias - ed_excl + 1) == psum_backward;
     }
 };
+
+struct rolling_hash : rolling_hash_impl<dynamic_pow_table<static_modint<MERSENNE_61>>> {};
