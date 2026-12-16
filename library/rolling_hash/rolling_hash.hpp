@@ -28,11 +28,14 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
         hash_type backward;
     };
 
-    circular_deque<hash_pair> _hash_dual;
     int32_t _bias;
+    circular_deque<hash_pair> _hash_dual;
 
   public:
     rolling_hash_impl() : _bias(0) {
+        _hash_dual.push_back({});
+    }
+    explicit rolling_hash_impl(int32_t capacity) : _bias(0), _hash_dual(capacity) {
         _hash_dual.push_back({});
     }
 
@@ -66,13 +69,40 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
     }
 
     template <size_t SIZE> void push_back(const char (&s)[SIZE]) {
+        // Make sure input is null-termiated string
         assert(s[SIZE - 1] == 0);
-        for (size_t idx = 0; idx < SIZE - 1; idx++)
-            push_back(s[idx]);
+        auto powtable_index = size() + _bias;
+        auto pow_curr = _powtable.pow(powtable_index);
+        auto powinv_curr = _powtable.pow(-powtable_index);
+        auto base = _powtable.pow(1);
+        auto inv = _powtable.pow(-1);
+        auto [forward, backward] = _hash_dual.back();
+
+        for (size_t idx = 0; idx < SIZE - 1; idx++) {
+            auto val = hash_type(s[idx] + MERSENNE_61 / 2);
+            forward += val * pow_curr;
+            backward += val * powinv_curr;
+            _hash_dual.push_back({forward, backward});
+            pow_curr *= base;
+            powinv_curr *= inv;
+        }
     }
     void push_back(const std::string &s) {
-        for (auto ch : s)
-            push_back(ch);
+        auto powtable_index = size() + _bias;
+        auto pow_curr = _powtable.pow(powtable_index);
+        auto powinv_curr = _powtable.pow(-powtable_index);
+        auto base = _powtable.pow(1);
+        auto inv = _powtable.pow(-1);
+        auto [forward, backward] = _hash_dual.back();
+
+        for (auto ch : s) {
+            auto val = hash_type(ch + MERSENNE_61 / 2);
+            forward += val * pow_curr;
+            backward += val * powinv_curr;
+            _hash_dual.push_back({forward, backward});
+            pow_curr *= base;
+            powinv_curr *= inv;
+        }
     }
 
     void clear() {
@@ -119,4 +149,6 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
     }
 };
 
-struct rolling_hash : rolling_hash_impl<twostep_pow_table<static_modint<MERSENNE_61>, 12>> {};
+struct rolling_hash : rolling_hash_impl<twostep_pow_table<static_modint<MERSENNE_61>, 12>> {
+    using rolling_hash_impl::rolling_hash_impl;
+};
