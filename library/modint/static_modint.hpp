@@ -10,9 +10,9 @@
 
 #include "library/number_theory/miller_rabin.hpp"
 
-constexpr static int64_t PRIME_998244353 = 998'244'353;
-constexpr static int64_t PRIME_10_POW_9_PLUS_7 = 1'000'000'007;
-constexpr static int64_t MERSENNE_61 = (1LL << 61) - 1;
+inline constexpr int64_t PRIME_998244353 = 998'244'353;
+inline constexpr int64_t PRIME_10_POW_9_PLUS_7 = 1'000'000'007;
+inline constexpr int64_t MERSENNE_61 = (1LL << 61) - 1;
 
 template <int64_t MOD> struct static_modint {
   private:
