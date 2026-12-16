@@ -10,6 +10,10 @@
 
 #include "library/number_theory/miller_rabin.hpp"
 
+constexpr static int64_t PRIME_998244353 = 998'244'353;
+constexpr static int64_t PRIME_10_POW_9_PLUS_7 = 1'000'000'007;
+constexpr static int64_t MERSENNE_61 = (1LL << 61) - 1;
+
 template <int64_t MOD> struct static_modint {
   private:
     constexpr static bool _is_mod_prime = miller_rabin::is_prime(MOD);
@@ -69,6 +73,18 @@ template <int64_t MOD> struct static_modint {
         l -= r;
         return l;
     }
+    static_modint<MOD> &operator*=(const static_modint<MOD> &x) requires(MOD == MERSENNE_61) {
+        // Note that 2^61 = 1 (mod MERSENNE_61)
+        constexpr uint64_t lomask = (1ull << 61) - 1;
+        auto mul = (__uint128_t)this->_value * x._value;
+        auto lo = (uint64_t)(mul & lomask);
+        auto hi = (uint64_t)(mul >> 61);
+        auto mult = lo + hi;
+        if (mult >= MOD)
+            mult -= MOD;
+        this->_value = mult;
+        return *this;
+    }
     static_modint<MOD> &operator*=(const static_modint<MOD> &x) {
         doublesize_type v = ((doublesize_type)this->_value * x._value) % MOD;
         this->_value = (value_type)v;
@@ -120,7 +136,3 @@ template <auto MOD> struct std::hash<static_modint<MOD>> {
         return (size_t)x.value();
     }
 };
-
-constexpr static int64_t PRIME_998244353 = 998'244'353;
-constexpr static int64_t PRIME_10_POW_9_PLUS_7 = 1'000'000'007;
-constexpr static int64_t MERSENNE_61 = (1LL << 61) - 1;
