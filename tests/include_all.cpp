@@ -16,6 +16,7 @@
 #include "library/segtree/segtree_like.hpp"
 #include "library/sieve/linear_sieve.hpp"
 #include "library/sieve/multiplicative_function.hpp"
+#include "library/strings/lcp.hpp"
 #include "library/strings/rolling_hash.hpp"
 #include "library/tables/dynamic_pow_table.hpp"
 #include "library/tables/pow_table.hpp"
