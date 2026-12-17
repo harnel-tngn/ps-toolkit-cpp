@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+envsubst < compile_commands_template.json > compile_commands.json
+
 # build tools
 mkdir -p obj
 g++ @compile_flags.txt scripts/bundle.cpp -o obj/bundle.o

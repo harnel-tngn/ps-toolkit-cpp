@@ -1,0 +1,17 @@
+[
+    {
+        "directory": "$PWD",
+        "command": "clang++ @compile_flags.txt main.cpp -o obj/main_dbg.o",
+        "file": "main.cpp"
+    },
+    {
+        "directory": "$PWD",
+        "command": "clang++ @compile_flags.txt tests/include_all.cpp -c -o obj/include_all.o",
+        "file": "tests/include_all.cpp"
+    },
+    {
+        "directory": "$PWD",
+        "command": "clang++ @compile_flags.txt tests/concept_checks.cpp -c -o obj/concept_checks.o",
+        "file": "tests/concept_checks.cpp"
+    }
+]
