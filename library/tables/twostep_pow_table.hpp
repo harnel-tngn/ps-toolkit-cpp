@@ -34,7 +34,7 @@ template <typename T, uint32_t LOG_STEP = 10> struct twostep_pow_table {
     }
 
     T pow(int32_t index) {
-        assert(std::abs(index) < SIZE * SIZE);
+        assert((uint32_t)std::abs(index) < SIZE * SIZE);
         if (index > 0) {
             return _pow1[(size_t)(index) & (SIZE - 1)] * _pow2[(size_t)index >> LOG_STEP];
         } else {
