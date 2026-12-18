@@ -8,7 +8,8 @@
 
 #include "library/graphs/adjacent_graph.hpp"
 
-inline std::vector<int32_t> get_scc_indices(const adjacent_graph &graph) {
+// note: scc indices are topologically sorted; for every edge u -> v, scc_indices[u] < scc_indices[v]
+inline auto get_scc_indices(const adjacent_graph &graph) {
     struct tarjan_info {
         bool visited;
         bool in_stack;
@@ -65,7 +66,31 @@ inline std::vector<int32_t> get_scc_indices(const adjacent_graph &graph) {
 
     std::vector<int32_t> scc_indices((size_t)graph.size());
     for (auto idx = 0; idx < graph.size(); idx++)
-        scc_indices[(size_t)idx] = tarjan_info_list[(size_t)idx].scc_index;
+        scc_indices[(size_t)idx] = scc_counter - 1 - tarjan_info_list[(size_t)idx].scc_index;
 
-    return scc_indices;
+    struct {
+        std::vector<int32_t> scc_indices;
+        int32_t scc_count;
+    } retval{scc_indices, scc_counter};
+    return retval;
+}
+
+inline adjacent_graph get_scc_dag(const adjacent_graph &graph, const std::vector<int32_t> &scc_indices,
+                                  const int32_t scc_count) {
+    adjacent_graph dag(scc_count);
+    std::vector<bool> inserted((size_t)scc_count);
+
+    for (auto src = 0; src < graph.size(); src++) {
+        std::fill(inserted.begin(), inserted.end(), false);
+        auto &scc_src = scc_indices[(size_t)src];
+        for (auto dst : graph.adjacent(src)) {
+            auto &scc_dst = scc_indices[(size_t)dst];
+            if (scc_src != scc_dst && !inserted[(size_t)scc_dst]) {
+                inserted[(size_t)scc_dst] = true;
+                dag.push(scc_src, scc_dst);
+            }
+        }
+    }
+
+    return dag;
 }
