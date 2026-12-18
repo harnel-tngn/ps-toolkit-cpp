@@ -81,7 +81,6 @@ inline adjacent_graph get_scc_dag(const adjacent_graph &graph, const std::vector
     std::vector<bool> inserted((size_t)scc_count);
 
     for (auto src = 0; src < graph.size(); src++) {
-        std::fill(inserted.begin(), inserted.end(), false);
         auto &scc_src = scc_indices[(size_t)src];
         for (auto dst : graph.adjacent(src)) {
             auto &scc_dst = scc_indices[(size_t)dst];
@@ -90,6 +89,9 @@ inline adjacent_graph get_scc_dag(const adjacent_graph &graph, const std::vector
                 dag.push(scc_src, scc_dst);
             }
         }
+
+        for (auto dst : dag.adjacent(scc_src))
+            inserted[(size_t)dst] = false;
     }
 
     return dag;
