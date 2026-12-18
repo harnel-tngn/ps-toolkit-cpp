@@ -5,6 +5,7 @@
 #include "library/graphs/adjacent_graph.hpp"
 #include "library/graphs/dijkstra.hpp"
 #include "library/graphs/edge.hpp"
+#include "library/graphs/weighted_adjacent_graph.hpp"
 #include "library/graphs/zero_one_bfs.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/number_theory/miller_rabin.hpp"

@@ -7,10 +7,10 @@
 #include <span>
 #include <vector>
 
-#include "library/graphs/adjacent_graph.hpp"
+#include "library/graphs/weighted_adjacent_graph.hpp"
 
 // note: distance is -1 when unreachable
-inline std::vector<int64_t> dijkstra(const adjacent_graph &graph, const std::span<const int32_t> starts) {
+inline std::vector<int64_t> dijkstra(const weighted_adjacent_graph &graph, const std::span<const int32_t> starts) {
     struct pq_elem {
         int32_t node;
         int64_t dist_sum;
@@ -48,7 +48,7 @@ inline std::vector<int64_t> dijkstra(const adjacent_graph &graph, const std::spa
     return dists;
 }
 
-inline std::vector<int64_t> dijkstra(const adjacent_graph &graph, const int32_t start) {
+inline std::vector<int64_t> dijkstra(const weighted_adjacent_graph &graph, const int32_t start) {
     int32_t starts[1] = {start};
     return dijkstra(graph, starts);
 }

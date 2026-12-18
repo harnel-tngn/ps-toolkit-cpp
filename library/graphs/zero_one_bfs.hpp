@@ -7,10 +7,10 @@
 #include <span>
 #include <vector>
 
-#include "library/graphs/adjacent_graph.hpp"
+#include "library/graphs/weighted_adjacent_graph.hpp"
 
 // note: distance is -1 when unreachable
-inline std::vector<int64_t> zero_one_bfs(const adjacent_graph &graph, const std::span<const int32_t> starts) {
+inline std::vector<int64_t> zero_one_bfs(const weighted_adjacent_graph &graph, const std::span<const int32_t> starts) {
     struct bfs_elem {
         int32_t node;
         int64_t dist;
@@ -50,7 +50,7 @@ inline std::vector<int64_t> zero_one_bfs(const adjacent_graph &graph, const std:
     return dists;
 }
 
-inline std::vector<int64_t> zero_one_bfs(const adjacent_graph &graph, const int32_t start) {
+inline std::vector<int64_t> zero_one_bfs(const weighted_adjacent_graph &graph, const int32_t start) {
     int32_t starts[1] = {start};
     return zero_one_bfs(graph, starts);
 }
