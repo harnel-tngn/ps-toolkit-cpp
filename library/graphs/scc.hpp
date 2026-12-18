@@ -78,17 +78,21 @@ inline auto get_scc_indices(const adjacent_graph &graph) {
 inline adjacent_graph get_scc_dag(const adjacent_graph &graph, const std::vector<int32_t> &scc_indices,
                                   const int32_t scc_count) {
     adjacent_graph dag(scc_count);
+    std::vector<std::vector<int32_t>> scc_grouped((size_t)scc_count);
     std::vector<bool> inserted((size_t)scc_count);
 
-    for (auto src = 0; src < graph.size(); src++) {
-        auto &scc_src = scc_indices[(size_t)src];
-        for (auto dst : graph.adjacent(src)) {
-            auto &scc_dst = scc_indices[(size_t)dst];
-            if (scc_src != scc_dst && !inserted[(size_t)scc_dst]) {
-                inserted[(size_t)scc_dst] = true;
-                dag.push(scc_src, scc_dst);
+    for (auto src = 0; src < graph.size(); src++)
+        scc_grouped[(size_t)scc_indices[(size_t)src]].push_back(src);
+
+    for (auto scc_src = 0; scc_src < scc_count; scc_src++) {
+        for (auto src : scc_grouped[(size_t)scc_src])
+            for (auto dst : graph.adjacent(src)) {
+                auto &scc_dst = scc_indices[(size_t)dst];
+                if (scc_src != scc_dst && !inserted[(size_t)scc_dst]) {
+                    inserted[(size_t)scc_dst] = true;
+                    dag.push(scc_src, scc_dst);
+                }
             }
-        }
 
         for (auto dst : dag.adjacent(scc_src))
             inserted[(size_t)dst] = false;
