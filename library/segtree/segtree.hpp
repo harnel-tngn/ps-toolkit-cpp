@@ -8,6 +8,8 @@
 #include <span>
 #include <vector>
 
+#include "library/op/commutative.hpp"
+#include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
 
 template <int32_t N, monoid_like TOp> struct segtree {
@@ -51,10 +53,18 @@ template <int32_t N, monoid_like TOp> struct segtree {
             _tree[idx] = TOp::op(_tree[idx * 2], _tree[idx * 2 + 1]);
     }
 
+    // tree[idx] = val
     void set_point(int32_t idx, element_type val) {
         assert(0 <= idx);
         set_point((size_t)idx, val);
     }
+    // tree[idx] = val, faster path when TOp is Abelian group
+    void set_point(size_t idx, element_type val) requires(commutative<TOp> && group_like<TOp>) {
+        assert(idx < N);
+        auto difference = TOp::op(TOp::inv(query_point(idx)), val);
+        op_point(idx, difference);
+    }
+    // tree[idx] = val
     void set_point(size_t idx, element_type val) {
         assert(idx < N);
 
@@ -72,6 +82,21 @@ template <int32_t N, monoid_like TOp> struct segtree {
             _tree[curr] = newval;
             last = curr;
             val = newval;
+            curr /= 2;
+        }
+    }
+
+    // faster path of tree[idx] = seg[idx] op val
+    void op_point(int32_t idx, element_type val) requires(commutative<TOp>) {
+        assert(0 <= idx);
+        op_point((size_t)idx, val);
+    }
+    void op_point(size_t idx, element_type val) requires(commutative<TOp>) {
+        assert(idx < N);
+
+        auto curr = _leaf_mask | idx;
+        while (curr != 0) {
+            _tree[curr] = TOp::op(_tree[curr], val);
             curr /= 2;
         }
     }
