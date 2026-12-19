@@ -7,8 +7,10 @@
 #include <functional>
 #include <iostream>
 #include <limits>
+#include <numeric>
 #include <type_traits>
 
+#include "library/number_theory/bezout.hpp"
 #include "library/number_theory/miller_rabin.hpp"
 #include "library/safe_abs.hpp"
 
@@ -104,28 +106,37 @@ template <int64_t MOD> struct static_modint {
         l *= r;
         return l;
     }
-    static_modint<MOD> &operator/=(const static_modint<MOD> &x) requires(_is_mod_prime) {
+    static_modint<MOD> &operator/=(const static_modint<MOD> &x) {
         auto xinv = x.inv();
         doublesize_type v = ((doublesize_type)this->_value * xinv._value) % MOD;
         this->_value = (value_type)v;
         return *this;
     }
-    friend static_modint<MOD> operator/(static_modint<MOD> l, const static_modint<MOD> &r) requires(_is_mod_prime) {
+    friend static_modint<MOD> operator/(static_modint<MOD> l, const static_modint<MOD> &r) {
         l /= r;
         return l;
     }
 
-    static_modint<MOD> inv() const requires(_is_mod_prime) {
-        assert(_value != 0);
-        return pow(MOD - 2);
+    bool is_invertible() const {
+        if constexpr (_is_mod_prime)
+            return _value != 0;
+        else
+            return std::gcd(_value, MOD) == 1;
+    }
+    static_modint<MOD> inv() const {
+        auto [g, x, _] = bezout((int64_t)_value, MOD);
+        assert(g == 1);
+        if (x < 0)
+            x += MOD;
+        static_modint<MOD> inv;
+        inv._value = (value_type)x;
+        return inv;
     }
 
     template <std::integral T> static_modint<MOD> pow(T exp) const {
-        if constexpr (_is_mod_prime) {
-            if (exp < 0)
-                return inv().pow(safe_negate(exp));
-        } else {
-            assert(exp >= 0);
+        if (exp < 0) {
+            assert(is_invertible());
+            return inv().pow(safe_negate(exp));
         }
 
         static_modint<MOD> result = 1;
@@ -147,7 +158,7 @@ template <int64_t MOD> struct static_modint {
 
     auto operator<=>(const static_modint<MOD> &rhs) const = default;
 
-    template <std::integral T, std::integral U> static static_modint<MOD> modpow(T t, U u) requires(_is_mod_prime) {
+    template <std::integral T, std::integral U> static static_modint<MOD> modpow(T t, U u) {
         static_modint<MOD> mint = t;
         return mint.pow(u);
     }
