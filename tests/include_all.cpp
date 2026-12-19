@@ -9,6 +9,7 @@
 #include "library/graphs/scc.hpp"
 #include "library/graphs/weighted_adjacent_graph.hpp"
 #include "library/graphs/zero_one_bfs.hpp"
+#include "library/interval_compressor.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/moveset.hpp"
 #include "library/number_theory/miller_rabin.hpp"
@@ -31,3 +32,4 @@
 #include "library/tables/pow_table.hpp"
 #include "library/tables/static_pow_table.hpp"
 #include "library/tables/twostep_pow_table.hpp"
+#include "library/value_compressor.hpp"
