@@ -13,6 +13,7 @@
 #include "library/modint/static_modint.hpp"
 #include "library/moveset.hpp"
 #include "library/number_theory/bezout.hpp"
+#include "library/number_theory/binomial_helper.hpp"
 #include "library/number_theory/miller_rabin.hpp"
 #include "library/number_theory/modpow.hpp"
 #include "library/number_theory/pollard_rho.hpp"
