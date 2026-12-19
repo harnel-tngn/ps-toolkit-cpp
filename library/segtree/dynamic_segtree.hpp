@@ -123,7 +123,7 @@ template <monoid_like TOp> struct dynamic_segtree {
                 return node.element;
 
             auto node_mid = (node_st_incl + node_ed_excl) / 2;
-            auto need_left = node.left != NODE_EMPTY && node_st_incl < node_mid;
+            auto need_left = node.left != NODE_EMPTY && st_incl < node_mid;
             auto need_right = node.right != NODE_EMPTY && node_mid < ed_excl;
             auto left = need_left ? self(node_st_incl, node_mid, node.left) : TOp::identity();
             auto right = need_right ? self(node_mid, node_ed_excl, node.right) : TOp::identity();
