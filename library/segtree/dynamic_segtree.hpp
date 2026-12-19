@@ -119,14 +119,12 @@ template <monoid_like TOp> struct dynamic_segtree {
         const auto range = [&, &_tree = _tree](this auto &&self, int64_t node_st_incl, int64_t node_ed_excl,
                                                size_t node_index) -> element_type {
             auto &node = _tree[node_index];
-            if (node_ed_excl <= st_incl || ed_excl <= node_st_incl)
-                return TOp::identity();
             if (st_incl <= node_st_incl && node_ed_excl <= ed_excl)
                 return node.element;
 
             auto node_mid = (node_st_incl + node_ed_excl) / 2;
-            auto need_left = node.left != NODE_EMPTY;
-            auto need_right = node.right != NODE_EMPTY;
+            auto need_left = node.left != NODE_EMPTY && node_st_incl < node_mid;
+            auto need_right = node.right != NODE_EMPTY && node_mid < ed_excl;
             auto left = need_left ? self(node_st_incl, node_mid, node.left) : TOp::identity();
             auto right = need_right ? self(node_mid, node_ed_excl, node.right) : TOp::identity();
             return TOp::op(left, right);
