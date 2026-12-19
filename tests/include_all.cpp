@@ -1,3 +1,4 @@
+#include "library/container/block_vector.hpp"
 #include "library/container/circular_deque.hpp"
 #include "library/container/ndvector.hpp"
 #include "library/custom_io.hpp"
