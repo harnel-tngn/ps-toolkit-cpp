@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <bit>
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <span>
 #include <vector>
@@ -13,49 +14,49 @@ template <int32_t N, monoid_like TOp> struct segtree {
     using element_type = TOp::element_type;
 
   private:
-    static constexpr int32_t _leaf_mask = std::bit_ceil((uint32_t)N);
+    static constexpr size_t _leaf_mask = std::bit_ceil((uint32_t)N);
     std::vector<element_type> _tree;
 
-  public:
-    segtree() : _tree(2 * _leaf_mask) {
-        fill_out_of_border();
-        clear();
-    }
-    explicit segtree(element_type elem) : _tree(2 * _leaf_mask) {
-        fill_out_of_border();
-        clear(elem);
-    }
-    explicit segtree(std::span<const element_type> arr) : _tree(2 * _leaf_mask) {
-        fill_out_of_border();
-        clear(arr);
-    }
-
-    void fill_out_of_border() {
+    void _fill_out_of_border() {
         std::fill(_tree.begin() + _leaf_mask + N, _tree.end(), TOp::identity());
     }
 
+  public:
+    segtree() : _tree(2 * _leaf_mask) {
+        _fill_out_of_border();
+        clear();
+    }
+    explicit segtree(element_type elem) : _tree(2 * _leaf_mask) {
+        _fill_out_of_border();
+        clear(elem);
+    }
+    explicit segtree(std::span<const element_type> arr) : _tree(2 * _leaf_mask) {
+        _fill_out_of_border();
+        clear(arr);
+    }
+
     void clear() {
-        std::fill(_tree.begin(), _tree.end(), TOp::identity());
+        std::fill(_tree.begin() + 1, _tree.end(), TOp::identity());
     }
     void clear(element_type elem) {
-        std::fill(_tree.begin() + _leaf_mask, _tree.begin() + _leaf_mask + N, elem);
-        for (auto idx = _leaf_mask - 1; idx >= 0; idx--)
+        std::fill(_tree.begin() + (int64_t)(_leaf_mask), _tree.begin() + (int64_t)(_leaf_mask + N), elem);
+        for (auto idx = _leaf_mask - 1; idx > 0; idx--)
             _tree[idx] = TOp::op(_tree[idx * 2], _tree[idx * 2 + 1]);
     }
     void clear(std::span<const element_type> arr) {
-        for (auto idx = 0; idx < N; idx++) {
-            if (idx < (int)arr.size())
-                _tree[_leaf_mask | idx] = arr[idx];
-            else
-                _tree[_leaf_mask | idx] = TOp::identity();
-        }
-
-        for (auto idx = _leaf_mask - 1; idx >= 1; idx--)
+        assert((int32_t)arr.size() <= N);
+        std::copy(arr.begin(), arr.end(), _tree.begin() + _leaf_mask);
+        std::fill(_tree.begin() + (int64_t)(_leaf_mask + arr.size()), _tree.end(), TOp::identity());
+        for (auto idx = _leaf_mask - 1; idx > 0; idx--)
             _tree[idx] = TOp::op(_tree[idx * 2], _tree[idx * 2 + 1]);
     }
 
     void set_point(int32_t idx, element_type val) {
-        assert(0 <= idx && idx < N);
+        assert(0 <= idx);
+        set_point((size_t)idx, val);
+    }
+    void set_point(size_t idx, element_type val) {
+        assert(idx < N);
 
         auto last = _leaf_mask | idx;
         _tree[last] = val;
@@ -75,12 +76,21 @@ template <int32_t N, monoid_like TOp> struct segtree {
         }
     }
 
-    element_type query_point(int idx) {
-        assert(0 <= idx && idx < N);
+    element_type query_point(int32_t idx) const {
+        assert(0 <= idx);
+        return query_point((size_t)idx);
+    }
+    element_type query_point(size_t idx) const {
+        assert(idx < N);
         return _tree[_leaf_mask | idx];
     }
-    element_type query_range(int st_incl, int ed_excl) {
-        assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= N);
+
+    element_type query_range(int32_t st_incl, int32_t ed_excl) const {
+        assert(0 <= st_incl && 0 <= ed_excl);
+        return query_range((size_t)st_incl, (size_t)ed_excl);
+    }
+    element_type query_range(size_t st_incl, size_t ed_excl) const {
+        assert(st_incl <= ed_excl && ed_excl <= N);
 
         if (st_incl == ed_excl)
             return TOp::identity();
@@ -106,7 +116,7 @@ template <int32_t N, monoid_like TOp> struct segtree {
         return TOp::op(agg_left, agg_right);
     }
 
-    int32_t size() {
+    int32_t size() const {
         return N;
     }
 };
