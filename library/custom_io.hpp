@@ -1,6 +1,7 @@
 #pragma once
 
 #include <concepts>
+#include <iomanip>
 #include <iostream>
 #include <ostream>
 #include <type_traits>
@@ -18,6 +19,7 @@ struct custom_istream {
 
 struct custom_ostream {
     custom_ostream() {
+        std::cout << std::setprecision(99);
         std::ios_base::sync_with_stdio(false);
     }
 
@@ -47,6 +49,10 @@ struct custom_ostream {
 };
 
 struct custom_ostream_debug {
+    custom_ostream_debug() {
+        std::cerr << std::setprecision(99);
+    }
+
     template <typename T>
     friend custom_ostream_debug &operator<<(custom_ostream_debug &os, [[maybe_unused]] const T &p) {
 #ifdef HARNEL_DEBUG
