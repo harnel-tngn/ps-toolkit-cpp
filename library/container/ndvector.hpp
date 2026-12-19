@@ -40,6 +40,10 @@ template <typename T, size_t DIM> struct ndvector {
         _flattened.assign(total_size, init);
     }
 
+    void fill(const T &elem) {
+        std::fill(_flattened.begin(), _flattened.end(), elem);
+    }
+
     T &operator[](std::convertible_to<size_t> auto... indices) requires(sizeof...(indices) == DIM) {
         return _flattened[_index(indices...)];
     }
