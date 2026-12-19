@@ -1,6 +1,7 @@
 #pragma once
 
 #include <concepts>
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 
@@ -29,38 +30,38 @@ template <int32_t N, multiplicative_function F = multiplicative::empty> struct l
         }
 
         for (auto curr = 2; curr <= N; curr++) {
-            if (_spf[curr] == 0) {
+            if (_spf[(size_t)curr] == 0) {
                 _primes.push_back(curr);
-                _spf[curr] = curr;
+                _spf[(size_t)curr] = curr;
 
                 if (_eval_multiplicative()) {
-                    _spf_info[curr] = {1, curr};
-                    _mult_table[curr] = _mult_function.at_prime_power(curr, 1, curr);
+                    _spf_info[(size_t)curr] = {1, curr};
+                    _mult_table[(size_t)curr] = _mult_function.at_prime_power(curr, 1, curr);
                 }
             }
 
-            auto spf_curr = _spf[curr];
+            auto spf_curr = _spf[(size_t)curr];
             for (auto prime : _primes) {
                 auto mult = curr * prime;
                 if (mult > N)
                     break;
 
-                _spf[mult] = prime;
+                _spf[(size_t)mult] = prime;
                 if (spf_curr == prime) {
                     if (_eval_multiplicative()) {
-                        auto &prev = _spf_info[curr];
+                        auto &prev = _spf_info[(size_t)curr];
                         auto exp = prev.exponent + 1;
                         auto power = prev.power * prime;
-                        _spf_info[mult] = {exp, power};
-                        _mult_table[mult] = _mult_function.merge(_mult_table[mult / power],
-                                                                 _mult_function.at_prime_power(prime, exp, power));
+                        _spf_info[(size_t)mult] = {exp, power};
+                        _mult_table[(size_t)mult] = _mult_function.merge(
+                            _mult_table[(size_t)(mult / power)], _mult_function.at_prime_power(prime, exp, power));
                     }
                     break;
                 } else {
                     if (_eval_multiplicative()) {
-                        _spf_info[mult] = {1, prime};
-                        _mult_table[mult] =
-                            _mult_function.merge(_mult_table[curr], _mult_function.at_prime_power(prime, 1, prime));
+                        _spf_info[(size_t)mult] = {1, prime};
+                        _mult_table[(size_t)mult] = _mult_function.merge(
+                            _mult_table[(size_t)curr], _mult_function.at_prime_power(prime, 1, prime));
                     }
                 }
             }
