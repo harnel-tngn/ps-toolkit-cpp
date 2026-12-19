@@ -14,12 +14,12 @@ template <monoid_like TOp> struct dynamic_segtree {
     using element_type = TOp::element_type;
 
   private:
-    static constexpr uint32_t NODE_EMPTY = std::numeric_limits<uint32_t>::max();
-    static constexpr uint32_t ROOT_NODE_INDEX = 0;
+    static constexpr int32_t NODE_EMPTY = std::numeric_limits<int32_t>::max();
+    static constexpr int32_t ROOT_NODE_INDEX = 0;
     struct node {
         TOp::element_type element;
-        uint32_t left;
-        uint32_t right;
+        int32_t left;
+        int32_t right;
     };
 
     const int64_t _bias;
@@ -28,7 +28,7 @@ template <monoid_like TOp> struct dynamic_segtree {
 
     template <bool IS_LEFT>
     [[gnu::always_inline]]
-    void _ensure_child_exist(size_t index) {
+    void _ensure_child_exist(int32_t index) {
         auto &curr = _tree[index];
         if (IS_LEFT && curr.left == NODE_EMPTY) {
             curr.left = _tree.size();
@@ -54,7 +54,7 @@ template <monoid_like TOp> struct dynamic_segtree {
         idx += _bias;
         assert(0 <= idx && idx < _size);
 
-        std::array<size_t, 64> path; // NOLINT(cppcoreguidelines-pro-type-member-init)
+        std::array<int32_t, 64> path; // NOLINT(cppcoreguidelines-pro-type-member-init)
 
         int64_t lo = 0;
         int64_t hi = _size;
@@ -117,7 +117,7 @@ template <monoid_like TOp> struct dynamic_segtree {
         assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= _size);
 
         const auto range = [&, &_tree = _tree](this auto &&self, int64_t node_st_incl, int64_t node_ed_excl,
-                                               size_t node_index) -> element_type {
+                                               int32_t node_index) -> element_type {
             auto &node = _tree[node_index];
             if (st_incl <= node_st_incl && node_ed_excl <= ed_excl)
                 return node.element;
