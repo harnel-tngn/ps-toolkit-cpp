@@ -17,25 +17,26 @@ template <monoid_like TOp> struct segtree {
 
   private:
     const size_t _leaf_mask;
-    const int32_t _size;
+    const size_t _size;
     std::vector<element_type> _tree;
 
     void _fill_out_of_border() {
-        std::fill(_tree.begin() + _leaf_mask + _size, _tree.end(), TOp::identity());
+        std::fill(_tree.begin() + (int64_t)(_leaf_mask + _size), _tree.end(), TOp::identity());
     }
 
   public:
-    explicit segtree(int32_t size) : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
+    explicit segtree(int32_t size)
+        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size((size_t)size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear();
     }
     explicit segtree(int32_t size, element_type elem)
-        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
+        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size((size_t)size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear(elem);
     }
     explicit segtree(int32_t size, std::span<const element_type> arr)
-        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
+        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size((size_t)size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear(arr);
     }
