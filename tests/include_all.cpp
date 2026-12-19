@@ -9,6 +9,7 @@
 #include "library/graphs/weighted_adjacent_graph.hpp"
 #include "library/graphs/zero_one_bfs.hpp"
 #include "library/modint/static_modint.hpp"
+#include "library/moveset.hpp"
 #include "library/number_theory/miller_rabin.hpp"
 #include "library/number_theory/modpow.hpp"
 #include "library/op/commutative.hpp"
