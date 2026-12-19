@@ -53,7 +53,8 @@ template <monoid_like TOp> struct dynamic_segtree {
     void set_point(int64_t idx, element_type val) {
         idx += _bias;
         assert(0 <= idx && idx < _size);
-        std::array<size_t, 64> path{};
+
+        std::array<size_t, 64> path; // NOLINT(cppcoreguidelines-pro-type-member-init)
 
         int64_t lo = 0;
         int64_t hi = _size;
