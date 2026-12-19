@@ -12,27 +12,30 @@
 #include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
 
-template <int32_t N, monoid_like TOp> struct segtree {
+template <monoid_like TOp> struct segtree {
     using element_type = TOp::element_type;
 
   private:
-    static constexpr size_t _leaf_mask = std::bit_ceil((uint32_t)N);
+    const size_t _leaf_mask;
+    const int32_t _size;
     std::vector<element_type> _tree;
 
     void _fill_out_of_border() {
-        std::fill(_tree.begin() + _leaf_mask + N, _tree.end(), TOp::identity());
+        std::fill(_tree.begin() + _leaf_mask + _size, _tree.end(), TOp::identity());
     }
 
   public:
-    segtree() : _tree(2 * _leaf_mask) {
+    explicit segtree(int32_t size) : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear();
     }
-    explicit segtree(element_type elem) : _tree(2 * _leaf_mask) {
+    explicit segtree(int32_t size, element_type elem)
+        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear(elem);
     }
-    explicit segtree(std::span<const element_type> arr) : _tree(2 * _leaf_mask) {
+    explicit segtree(int32_t size, std::span<const element_type> arr)
+        : _leaf_mask(std::bit_ceil((uint32_t)size)), _size(size), _tree(2 * _leaf_mask) {
         _fill_out_of_border();
         clear(arr);
     }
@@ -41,12 +44,12 @@ template <int32_t N, monoid_like TOp> struct segtree {
         std::fill(_tree.begin() + 1, _tree.end(), TOp::identity());
     }
     void clear(element_type elem) {
-        std::fill(_tree.begin() + (int64_t)(_leaf_mask), _tree.begin() + (int64_t)(_leaf_mask + N), elem);
+        std::fill(_tree.begin() + (int64_t)(_leaf_mask), _tree.begin() + (int64_t)(_leaf_mask + _size), elem);
         for (auto idx = _leaf_mask - 1; idx > 0; idx--)
             _tree[idx] = TOp::op(_tree[idx * 2], _tree[idx * 2 + 1]);
     }
     void clear(std::span<const element_type> arr) {
-        assert((int32_t)arr.size() <= N);
+        assert((int32_t)arr.size() <= _size);
         std::copy(arr.begin(), arr.end(), _tree.begin() + _leaf_mask);
         std::fill(_tree.begin() + (int64_t)(_leaf_mask + arr.size()), _tree.end(), TOp::identity());
         for (auto idx = _leaf_mask - 1; idx > 0; idx--)
@@ -60,13 +63,13 @@ template <int32_t N, monoid_like TOp> struct segtree {
     }
     // tree[idx] = val, faster path when TOp is Abelian group
     void set_point(size_t idx, element_type val) requires(commutative<TOp> && group_like<TOp>) {
-        assert(idx < N);
+        assert(idx < _size);
         auto difference = TOp::op(TOp::inv(query_point(idx)), val);
         op_point(idx, difference);
     }
     // tree[idx] = val
     void set_point(size_t idx, element_type val) {
-        assert(idx < N);
+        assert(idx < _size);
 
         auto last = _leaf_mask | idx;
         _tree[last] = val;
@@ -92,7 +95,7 @@ template <int32_t N, monoid_like TOp> struct segtree {
         op_point((size_t)idx, val);
     }
     void op_point(size_t idx, element_type val) requires(commutative<TOp>) {
-        assert(idx < N);
+        assert(idx < _size);
 
         auto curr = _leaf_mask | idx;
         while (curr != 0) {
@@ -106,7 +109,7 @@ template <int32_t N, monoid_like TOp> struct segtree {
         return query_point((size_t)idx);
     }
     element_type query_point(size_t idx) const {
-        assert(idx < N);
+        assert(idx < _size);
         return _tree[_leaf_mask | idx];
     }
 
@@ -115,7 +118,7 @@ template <int32_t N, monoid_like TOp> struct segtree {
         return query_range((size_t)st_incl, (size_t)ed_excl);
     }
     element_type query_range(size_t st_incl, size_t ed_excl) const {
-        assert(st_incl <= ed_excl && ed_excl <= N);
+        assert(st_incl <= ed_excl && ed_excl <= _size);
 
         if (st_incl == ed_excl)
             return TOp::identity();
@@ -142,6 +145,6 @@ template <int32_t N, monoid_like TOp> struct segtree {
     }
 
     int32_t size() const {
-        return N;
+        return _size;
     }
 };
