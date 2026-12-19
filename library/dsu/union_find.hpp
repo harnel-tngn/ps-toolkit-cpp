@@ -11,10 +11,10 @@
 
 #include "library/op/group_like.hpp"
 
-template <group_like TOp = archetype_group_like> struct union_find {
+template <group_like TOp = archetype_group> struct union_find {
   private:
     using weight_type = typename TOp::element_type;
-    constexpr static bool _have_weight = !std::same_as<TOp, archetype_group_like>;
+    constexpr static bool _have_weight = !std::same_as<TOp, archetype_group>;
 
     std::vector<size_t> _root;
     std::vector<int32_t> _size;

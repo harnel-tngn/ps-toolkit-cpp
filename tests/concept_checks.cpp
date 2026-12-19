@@ -24,7 +24,10 @@ static_assert(multiplicative_function<multiplicative::divisor_count>);
 static_assert(group_like<ops::sum<int32_t>> && commutative<ops::sum<int32_t>>);
 static_assert(monoid_like<ops::prod<int32_t>> && commutative<ops::prod<int32_t>>);
 
-static_assert(segtree_like<segtree<10, ops::sum<int32_t>>>);
+static_assert(segtree_like<segtree<10, archetype_monoid>>);
+static_assert(segtree_like<segtree<10, archetype_commutative_monoid>>);
+static_assert(segtree_like<segtree<10, archetype_group>>);
+static_assert(segtree_like<segtree<10, archetype_commutative_group>>);
 
 using mint = static_modint<MERSENNE_61>;
 static_assert(pow_table<dynamic_pow_table<mint>, mint>);
