@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <limits>
 #include <random>
 
 struct random_helper {
@@ -12,9 +13,12 @@ struct random_helper {
     random_helper() : _gen(_rd()) {
     }
 
-    int64_t int64(int64_t min_incl = 0) {
-        std::uniform_int_distribution<int64_t> dist(min_incl);
+    int64_t int64() {
+        std::uniform_int_distribution<int64_t> dist(0, std::numeric_limits<int64_t>::max());
         return dist(_gen);
+    }
+    int64_t int64(int64_t max_excl) {
+        return int64(0, max_excl);
     }
     int64_t int64(int64_t min_incl, int64_t max_excl) {
         std::uniform_int_distribution<int64_t> dist(min_incl, max_excl - 1);
