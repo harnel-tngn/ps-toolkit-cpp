@@ -115,11 +115,11 @@ template <group_like TOp = archetype_group> struct union_find {
             return false;
 
         if (_size[l_root] <= _size[r_root]) {
-            _root[r_root] = l_root;
-            _size[l_root] += _size[r_root];
-        } else {
             _root[l_root] = r_root;
             _size[r_root] += _size[l_root];
+        } else {
+            _root[r_root] = l_root;
+            _size[l_root] += _size[r_root];
         }
 
         return true;
@@ -144,14 +144,14 @@ template <group_like TOp = archetype_group> struct union_find {
         // = (weight[l] - weight[l_root]) + (weight[l_root] - weight[r_root]) - (weight[r] - weight[r_root])
         // = _weight_diffs[l] + (weight[l_root] - weight[r_root]) - _weight_diffs[r]
         if (_size[l_root] <= _size[r_root]) {
+            _root[l_root] = r_root;
+            _weight_diffs[l_root] = TOp::op(TOp::inv(_weight_diffs[l]), TOp::op(weight_diff, _weight_diffs[r]));
+            _size[r_root] += _size[l_root];
+        } else {
             _root[r_root] = l_root;
             _weight_diffs[r_root] =
                 TOp::op(TOp::inv(_weight_diffs[r]), TOp::op(TOp::inv(weight_diff), _weight_diffs[l]));
             _size[l_root] += _size[r_root];
-        } else {
-            _root[l_root] = r_root;
-            _weight_diffs[l_root] = TOp::op(TOp::inv(_weight_diffs[l]), TOp::op(weight_diff, _weight_diffs[r]));
-            _size[r_root] += _size[l_root];
         }
 
         return true;
