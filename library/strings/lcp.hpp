@@ -7,7 +7,7 @@
 
 int get_lcp(rolling_hash &rh, int l, int r) {
     auto lo = 0;
-    auto hi = rh.size();
+    auto hi = rh.size() + 1;
     while (1 + lo < hi) {
         auto mid = (lo + hi) / 2;
         if (l + mid > rh.size() || r + mid > rh.size()) {
