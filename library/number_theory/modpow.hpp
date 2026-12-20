@@ -11,6 +11,9 @@ constexpr int64_t mulmod(int64_t l, int64_t r, int64_t mod) {
 }
 
 constexpr int64_t modpow(int64_t base, int64_t exp, int64_t mod) {
+    if (mod == 1)
+        return 0;
+
     int64_t result = 1;
     base %= mod;
     if (base < 0)
