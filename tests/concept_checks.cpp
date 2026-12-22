@@ -1,5 +1,7 @@
 #include <cstdint>
 
+#include "library/container/block_vector.hpp"
+#include "library/container/insertable_vector.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/op/commutative.hpp"
 #include "library/op/group_like.hpp"
@@ -33,3 +35,6 @@ using mint = static_modint<MERSENNE_61>;
 static_assert(pow_table<dynamic_pow_table<mint>, mint>);
 static_assert(pow_table<static_pow_table<mint, 1010101>, mint>);
 static_assert(pow_table<twostep_pow_table<mint, 10>, mint>);
+
+template struct block_vector<int, 1024>;
+template struct insertable_vector<int, 1024>;
