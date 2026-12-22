@@ -14,7 +14,7 @@ template <typename T, size_t BLOCK_SIZE> requires(std::has_single_bit(BLOCK_SIZE
     constexpr static size_t LOG_BLOCK_SIZE = std::countr_zero(BLOCK_SIZE);
 
     std::vector<std::unique_ptr<std::array<T, BLOCK_SIZE>>> _blocks;
-    size_t _size;
+    int32_t _size;
 
   public:
     block_vector() : _blocks(), _size(0) {
@@ -31,20 +31,12 @@ template <typename T, size_t BLOCK_SIZE> requires(std::has_single_bit(BLOCK_SIZE
     }
 
     T &operator[](int32_t idx) {
-        assert(idx >= 0);
-        return (*this)[(size_t)idx];
-    }
-    T &operator[](size_t idx) {
-        assert(idx < _size);
-        return (*_blocks[idx >> LOG_BLOCK_SIZE])[idx & MASK];
+        assert(0 <= idx && idx < _size);
+        return (*_blocks[(size_t)idx >> LOG_BLOCK_SIZE])[(size_t)idx & MASK];
     }
     const T &operator[](int32_t idx) const {
-        assert(idx >= 0);
-        return (*this)[(size_t)idx];
-    }
-    const T &operator[](size_t idx) const {
-        assert(idx < _size);
-        return (*_blocks[idx >> LOG_BLOCK_SIZE])[idx & MASK];
+        assert(0 <= idx && idx < _size);
+        return (*_blocks[(size_t)idx >> LOG_BLOCK_SIZE])[(size_t)idx & MASK];
     }
 
     void clear() {
@@ -54,21 +46,20 @@ template <typename T, size_t BLOCK_SIZE> requires(std::has_single_bit(BLOCK_SIZE
     void resize(int32_t size) {
         assert(size >= 0);
         reserve(size);
-        _size = (size_t)size;
+        _size = size;
     }
     void reserve(int32_t size) {
         assert(size >= 0);
-        auto block_count = 1 + ((size - 1) >> LOG_BLOCK_SIZE);
-        while (_blocks.size() < (size_t)block_count) {
+        while (capacity() < size) {
             auto new_block = std::make_unique<std::array<T, BLOCK_SIZE>>();
             _blocks.push_back(std::move(new_block));
         }
     }
 
-    size_t capacity() const {
-        return _blocks.size() << LOG_BLOCK_SIZE;
+    int32_t capacity() const {
+        return (int32_t)_blocks.size() << LOG_BLOCK_SIZE;
     }
-    size_t size() const {
+    int32_t size() const {
         return _size;
     }
 };
