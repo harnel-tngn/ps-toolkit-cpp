@@ -141,7 +141,7 @@ struct weighted_tree {
         }
 
         _parents[(size_t)root_after] = {EMPTY_NODE, 0};
-        std::replace(_roots.begin(), _roots.end(), root_before, root_after);
+        _roots[(size_t)_tree_index[(size_t)root_before]] = root_after;
     }
 
     int32_t tree_count() const {
