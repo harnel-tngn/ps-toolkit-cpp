@@ -8,6 +8,7 @@
 #include "library/graphs/edge.hpp"
 #include "library/graphs/scc.hpp"
 #include "library/graphs/weighted_adjacent_graph.hpp"
+#include "library/graphs/weighted_tree.hpp"
 #include "library/graphs/zero_one_bfs.hpp"
 #include "library/interval_compressor.hpp"
 #include "library/modint/static_modint.hpp"
