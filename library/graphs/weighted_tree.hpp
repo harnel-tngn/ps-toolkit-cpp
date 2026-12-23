@@ -23,12 +23,12 @@ struct weighted_tree {
     std::vector<int32_t> _tree_index;
     std::vector<weighted_edge> _parents;
     std::vector<std::vector<weighted_edge>> _children;
-    std::vector<int32_t> _topo;
+    mutable std::vector<int32_t> _topo;
 
     explicit weighted_tree(int32_t size) : _tree_index((size_t)size), _parents((size_t)size), _children((size_t)size) {
     }
 
-    void _ensure_topo() {
+    void _ensure_topo() const {
         if (_topo.size() != 0)
             return;
 
@@ -67,7 +67,7 @@ struct weighted_tree {
         return _children[(size_t)node];
     }
 
-    std::vector<int64_t> get_eccentric_info() {
+    std::vector<int64_t> get_eccentric_info() const {
         struct dp_info {
             int64_t dist_first;
             int64_t dist_second;
@@ -111,12 +111,12 @@ struct weighted_tree {
         return ecc;
     }
 
-    template <std::invocable<int32_t> T> void dp_top_down(T f) {
+    template <std::invocable<int32_t> T> void dp_top_down(T f) const {
         _ensure_topo();
         for (auto x : _topo)
             f(x);
     }
-    template <std::invocable<int32_t> T> void dp_bottom_up(T f) {
+    template <std::invocable<int32_t> T> void dp_bottom_up(T f) const {
         _ensure_topo();
         for (auto x : _topo | std::views::reverse)
             f(x);
