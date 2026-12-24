@@ -5,6 +5,7 @@
 #include "library/custom_io.hpp"
 #include "library/dsu/union_find.hpp"
 #include "library/graphs/adjacent_graph.hpp"
+#include "library/graphs/dfs_tree.hpp"
 #include "library/graphs/dijkstra.hpp"
 #include "library/graphs/edge.hpp"
 #include "library/graphs/scc.hpp"
