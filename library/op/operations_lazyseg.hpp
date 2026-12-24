@@ -21,8 +21,8 @@ template <typename T> struct lazyseg_sum {
     static T merge_tag(T left, T right) {
         return left + right;
     }
-    static T apply_tag([[maybe_unused]] int32_t st_incl, [[maybe_unused]] int32_t ed_excl, T val, T tag) {
-        return val + tag;
+    static T apply_tag(int32_t st_incl, int32_t ed_excl, T val, T tag) {
+        return val + tag * (ed_excl - st_incl);
     }
 };
 
