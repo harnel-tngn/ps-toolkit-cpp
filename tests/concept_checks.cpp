@@ -7,6 +7,8 @@
 #include "library/op/group_like.hpp"
 #include "library/op/monoid_like.hpp"
 #include "library/op/operations.hpp"
+#include "library/op/operations_lazyseg.hpp"
+#include "library/segtree/lazy_segtree.hpp"
 #include "library/segtree/segtree.hpp"
 #include "library/segtree/segtree_like.hpp"
 #include "library/sieve/multiplicative_function.hpp"
@@ -30,6 +32,8 @@ static_assert(segtree_like<segtree<archetype_monoid>>);
 static_assert(segtree_like<segtree<archetype_commutative_monoid>>);
 static_assert(segtree_like<segtree<archetype_group>>);
 static_assert(segtree_like<segtree<archetype_commutative_group>>);
+
+template struct lazy_segtree<ops::lazyseg_sum<int64_t>>;
 
 using mint = static_modint<MERSENNE_61>;
 static_assert(pow_table<dynamic_pow_table<mint>, mint>);
