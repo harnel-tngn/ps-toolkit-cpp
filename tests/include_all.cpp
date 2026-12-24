@@ -32,6 +32,7 @@
 #include "library/safe_abs.hpp"
 #include "library/segtree/dynamic_segtree.hpp"
 #include "library/segtree/lazy_segtree.hpp"
+#include "library/segtree/lichao_tree.hpp"
 #include "library/segtree/segtree.hpp"
 #include "library/segtree/segtree_like.hpp"
 #include "library/sieve/linear_sieve.hpp"
