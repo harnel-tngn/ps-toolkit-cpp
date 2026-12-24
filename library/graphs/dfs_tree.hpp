@@ -19,10 +19,11 @@ struct dfs_tree {
     std::vector<std::vector<weighted_edge>> _backward_self;
     std::vector<std::vector<weighted_edge>> _backward_downside;
 
-    explicit dfs_tree(weighted_tree &&tree, std::vector<int32_t> &&depth,
-                      std::vector<std::vector<weighted_edge>> &&backward_upside,
-                      std::vector<std::vector<weighted_edge>> &&backward_self,
-                      std::vector<std::vector<weighted_edge>> &&backward_downside)
+    explicit dfs_tree(weighted_tree &&tree,
+        std::vector<int32_t> &&depth,
+        std::vector<std::vector<weighted_edge>> &&backward_upside,
+        std::vector<std::vector<weighted_edge>> &&backward_self,
+        std::vector<std::vector<weighted_edge>> &&backward_downside)
         : _tree(std::move(tree)), _depth(std::move(depth)), _backward_upside(std::move(backward_upside)),
           _backward_self(std::move(backward_self)), _backward_downside(std::move(backward_downside)) {
     }
@@ -85,7 +86,10 @@ struct dfs_tree {
         }
 
         auto tree = weighted_tree::from_graph(dfs_tree_graph);
-        return dfs_tree(std::move(tree), std::move(depth), std::move(backward_upside), std::move(backward_self),
-                        std::move(backward_downside));
+        return dfs_tree(std::move(tree),
+            std::move(depth),
+            std::move(backward_upside),
+            std::move(backward_self),
+            std::move(backward_downside));
     }
 };

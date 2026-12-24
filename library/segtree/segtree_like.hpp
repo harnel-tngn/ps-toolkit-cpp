@@ -5,8 +5,8 @@
 #include <span>
 
 template <typename T>
-concept segtree_like = requires(T seg, int32_t size, int32_t index, typename T::element_type e,
-                                std::span<const typename T::element_type> span) {
+concept segtree_like = requires(
+    T seg, int32_t size, int32_t index, typename T::element_type e, std::span<const typename T::element_type> span) {
     { T(size) } -> std::same_as<T>;
     { T(size, e) } -> std::same_as<T>;
     { T(size, span) } -> std::same_as<T>;

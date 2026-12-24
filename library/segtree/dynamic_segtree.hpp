@@ -116,8 +116,9 @@ template <monoid_like TOp> struct dynamic_segtree {
         ed_excl += _bias;
         assert(0 <= st_incl && st_incl <= ed_excl && ed_excl <= _size);
 
-        const auto range = [&, &_tree = _tree](this auto &&self, int64_t node_st_incl, int64_t node_ed_excl,
-                                               int32_t node_index) -> element_type {
+        const auto range =
+            [&, &_tree = _tree](
+                this auto &&self, int64_t node_st_incl, int64_t node_ed_excl, int32_t node_index) -> element_type {
             auto &node = _tree[node_index];
             if (st_incl <= node_st_incl && node_ed_excl <= ed_excl)
                 return node.element;

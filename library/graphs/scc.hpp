@@ -75,8 +75,8 @@ inline auto get_scc_indices(const adjacent_graph &graph) {
     return retval;
 }
 
-inline adjacent_graph get_scc_dag(const adjacent_graph &graph, const std::vector<int32_t> &scc_indices,
-                                  const int32_t scc_count) {
+inline adjacent_graph get_scc_dag(
+    const adjacent_graph &graph, const std::vector<int32_t> &scc_indices, const int32_t scc_count) {
     adjacent_graph dag(scc_count);
     std::vector<std::vector<int32_t>> scc_grouped((size_t)scc_count);
     std::vector<bool> inserted((size_t)scc_count);

@@ -48,8 +48,9 @@ struct insertable_vector {
             block_curr.element_count = BLOCK_SIZE / 2;
             _blocks.insert(_blocks.begin() + (int32_t)(block_idx + 1), _get_new_block());
             _blocks[block_idx + 1].element_count = BLOCK_SIZE / 2;
-            std::copy(_blocks[block_idx].block->begin() + BLOCK_SIZE / 2, _blocks[block_idx].block->end(),
-                      _blocks[block_idx + 1].block->begin());
+            std::copy(_blocks[block_idx].block->begin() + BLOCK_SIZE / 2,
+                _blocks[block_idx].block->end(),
+                _blocks[block_idx + 1].block->begin());
         }
     }
 
