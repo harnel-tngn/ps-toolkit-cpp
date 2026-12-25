@@ -1,3 +1,6 @@
+#include <vector> // IWYU pragma: keep
+// vector is included here to prevent quick action suggesting std::__cxx1998::vector instead of std::vector
+
 #if defined(__GNUC__) && !defined(__clang__) && !defined(HARNEL_DEBUG)
 #pragma GCC optimize("O3")
 #endif
