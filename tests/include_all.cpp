@@ -4,6 +4,8 @@
 #include "library/container/ndvector.hpp"
 #include "library/custom_io.hpp"
 #include "library/dsu/union_find.hpp"
+#include "library/geometry/convex_hull.hpp"
+#include "library/geometry/point2d.hpp"
 #include "library/graphs/adjacent_graph.hpp"
 #include "library/graphs/dfs_tree.hpp"
 #include "library/graphs/dijkstra.hpp"
