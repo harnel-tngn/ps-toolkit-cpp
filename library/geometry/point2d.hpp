@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "library/sign.hpp"
+
 template <std::signed_integral T> struct vector2d;
 
 template <std::signed_integral T> struct point2d {
@@ -22,13 +24,7 @@ template <std::signed_integral T> struct point2d {
     }
 
     static int32_t ccw(const point2d<T> &l, const point2d<T> &m, const point2d<T> &r) {
-        auto cross = vector2d<T>::cross(m - l, r - m);
-        if (cross > 0)
-            return 1;
-        else if (cross < 0)
-            return -1;
-        else
-            return 0;
+        return std::sign(vector2d<T>::cross(m - l, r - m));
     }
 
     auto operator<=>(const point2d<T> &other) const = default;
@@ -41,6 +37,13 @@ template <std::signed_integral T> struct point2d {
 template <std::signed_integral T> struct vector2d {
     T dx;
     T dy;
+
+    vector2d<T> operator+(const vector2d<T> &other) const {
+        return {dx + other.dx, dy + other.dy};
+    }
+    vector2d<T> operator-(const vector2d<T> &other) const {
+        return {dx - other.dx, dy - other.dy};
+    }
 
     using U = std::conditional_t<sizeof(T) >= 8, __int128_t, int64_t>;
     static U dot(const vector2d<T> &l, const vector2d<T> &r) {
