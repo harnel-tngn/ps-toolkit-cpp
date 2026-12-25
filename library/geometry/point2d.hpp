@@ -15,19 +15,26 @@ template <std::signed_integral T> struct point2d {
         return {x - other.x, y - other.y};
     }
     point2d<T> operator+(const vector2d<T> &other) const {
-        return {x + other.x, y + other.y};
+        return {x + other.dx, y + other.dy};
     }
     point2d<T> operator-(const vector2d<T> &other) const {
-        return {x - other.x, y - other.y};
+        return {x - other.dx, y - other.dy};
     }
 
-    bool operator==(const point2d<T> &other) const = default;
+    static int32_t ccw(const point2d<T> &l, const point2d<T> &m, const point2d<T> &r) {
+        auto cross = vector2d<T>::cross(m - l, r - m);
+        if (cross > 0)
+            return 1;
+        else if (cross < 0)
+            return -1;
+        else
+            return 0;
+    }
 
-    using U = std::conditional_t<sizeof(T) >= 8, __int128_t, int64_t>;
-    static U ccw(const point2d<T> &l, const point2d<T> &m, const point2d<T> &r) {
-        auto v1 = m - l;
-        auto v2 = r - m;
-        return (U)v2.dy * v1.dx - (U)v2.dx * v1.dy;
+    auto operator<=>(const point2d<T> &other) const = default;
+
+    constexpr static point2d<T> zero() {
+        return {T(0), T(0)};
     }
 };
 
@@ -35,9 +42,24 @@ template <std::signed_integral T> struct vector2d {
     T dx;
     T dy;
 
+    using U = std::conditional_t<sizeof(T) >= 8, __int128_t, int64_t>;
+    static U dot(const vector2d<T> &l, const vector2d<T> &r) {
+        return (U)l.dx * r.dx + (U)l.dy * r.dy;
+    }
+    static U cross(const vector2d<T> &l, const vector2d<T> &r) {
+        return (U)r.dy * l.dx - (U)r.dx * l.dy;
+    }
+
+    U magnitude_square() const {
+        return (U)dx * dx + (U)dy * dy;
+    }
     double magnitude() const {
         return std::sqrt((double)dx * dx + (double)dy * dy);
     }
 
-    bool operator==(const vector2d<T> &other) const = default;
+    auto operator<=>(const vector2d<T> &other) const = default;
+
+    constexpr static vector2d<T> zero() {
+        return {T(0), T(0)};
+    }
 };
