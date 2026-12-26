@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <bit>
 #include <cassert>
+#include <concepts>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -143,6 +144,30 @@ template <monoid_like TOp> struct segtree {
         }
 
         return TOp::op(agg_left, agg_right);
+    }
+
+    // returns rightmost position x, which satisfies pred(query_range(0, x))
+    template <std::predicate<const element_type &> F> int32_t max_right(F pred) const {
+        assert(pred(TOp::identity()));
+
+        size_t curr = 1;
+        if (pred(_tree[(size_t)curr]))
+            return (int32_t)_size;
+
+        element_type agg = TOp::identity();
+        while (curr < _leaf_mask) {
+            const auto &left = _tree[(size_t)(2 * curr)];
+            auto agg_right = TOp::op(agg, left);
+
+            if (pred(agg_right)) {
+                agg = agg_right;
+                curr = 2 * curr + 1;
+            } else {
+                curr = 2 * curr;
+            }
+        }
+
+        return (int32_t)(curr ^ _leaf_mask);
     }
 
     int32_t size() const {
