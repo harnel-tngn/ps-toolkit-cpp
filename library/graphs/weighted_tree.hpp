@@ -62,6 +62,9 @@ struct weighted_tree {
         assert(0 <= node && node < node_count() && !is_root(node));
         return _parents[(size_t)node];
     }
+    std::span<const int32_t> get_roots() const {
+        return _roots;
+    }
     std::span<const weighted_edge> get_children(int32_t node) const {
         assert(0 <= node && node < node_count());
         return _children[(size_t)node];

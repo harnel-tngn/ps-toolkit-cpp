@@ -12,6 +12,7 @@
 #include "library/graphs/dfs_tree.hpp"
 #include "library/graphs/dijkstra.hpp"
 #include "library/graphs/edge.hpp"
+#include "library/graphs/heavy_light_decomposition.hpp"
 #include "library/graphs/scc.hpp"
 #include "library/graphs/weighted_adjacent_graph.hpp"
 #include "library/graphs/weighted_tree.hpp"
