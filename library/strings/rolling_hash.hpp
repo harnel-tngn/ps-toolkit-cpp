@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <string>
@@ -131,6 +132,25 @@ template <pow_table<static_modint<MERSENNE_61>> TPowTable> struct rolling_hash_i
         auto psum = _hash_dual[(size_t)ed_excl].backward - _hash_dual[(size_t)st_incl].backward;
         psum *= _powtable.pow((ed_excl - 1) + _bias);
         return psum;
+    }
+
+    static hash_type get_hash(const std::string &s) {
+        hash_type hash;
+        for (size_t idx = 0; idx < s.size(); idx++) {
+            auto val = hash_type(s[idx] + MERSENNE_61 / 2);
+            hash += val * _powtable.pow((int32_t)idx);
+        }
+
+        return hash;
+    }
+    static hash_type get_hash_reverse(const std::string &s) {
+        hash_type hash;
+        for (size_t idx = 0; idx < s.size(); idx++) {
+            auto val = hash_type(s[s.size() - 1 - idx] + MERSENNE_61 / 2);
+            hash += val * _powtable.pow((int32_t)idx);
+        }
+
+        return hash;
     }
 
     bool is_equal(int32_t st_incl_l, int32_t ed_excl_l, int32_t st_incl_r, int32_t ed_excl_r) const {
