@@ -3,10 +3,17 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <ranges>
 #include <utility>
 #include <vector>
 
 #include "library/graphs/weighted_tree.hpp"
+
+struct hld_chain_slice {
+    int32_t dfs_index_st_incl;
+    int32_t dfs_index_ed_excl;
+    bool is_reversed;
+};
 
 struct heavy_light_decomposition {
   private:
@@ -15,10 +22,6 @@ struct heavy_light_decomposition {
         int32_t dfs_index;
         int32_t chain_root;
         int32_t depth;
-    };
-    struct chain_slice {
-        int32_t up;
-        int32_t down;
     };
 
     const weighted_tree &_tree;
@@ -55,7 +58,7 @@ struct heavy_light_decomposition {
         };
     }
 
-    int32_t lca(int32_t src, int32_t dst) const {
+    int32_t get_lca(int32_t src, int32_t dst) const {
         assert(0 <= src && src < size());
         assert(0 <= dst && dst < size());
         assert(_tree.tree_index(src) == _tree.tree_index(dst));
@@ -75,6 +78,43 @@ struct heavy_light_decomposition {
                     dst = _tree.get_parent(dst_info.chain_root).dst;
             }
         }
+    }
+
+    std::vector<hld_chain_slice> get_path(int32_t src, int32_t dst) const {
+        assert(0 <= src && src < size());
+        assert(0 <= dst && dst < size());
+        assert(_tree.tree_index(src) == _tree.tree_index(dst));
+
+        std::vector<hld_chain_slice> path_left;
+        std::vector<hld_chain_slice> path_right;
+
+        while (true) {
+            auto src_info = _info[(size_t)src];
+            auto dst_info = _info[(size_t)dst];
+
+            if (src_info.chain_root == dst_info.chain_root) {
+                if (src_info.depth < dst_info.depth)
+                    path_left.push_back({src_info.dfs_index, dst_info.dfs_index + 1, false});
+                else
+                    path_left.push_back({dst_info.dfs_index, src_info.dfs_index + 1, true});
+                break;
+            } else {
+                auto src_root_info = _info[(size_t)src_info.chain_root];
+                auto dst_root_info = _info[(size_t)dst_info.chain_root];
+                if (src_root_info.depth > dst_root_info.depth) {
+                    path_left.push_back({src_root_info.dfs_index, src_info.dfs_index + 1, true});
+                    src = _tree.get_parent(src_info.chain_root).dst;
+                } else {
+                    path_right.push_back({dst_root_info.dfs_index, dst_info.dfs_index + 1, false});
+                    dst = _tree.get_parent(dst_info.chain_root).dst;
+                }
+            }
+        }
+
+        for (auto x : path_right | std::views::reverse)
+            path_left.push_back(x);
+
+        return path_left;
     }
 
     int32_t size() const {
