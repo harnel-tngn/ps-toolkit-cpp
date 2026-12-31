@@ -80,7 +80,7 @@ struct heavy_light_decomposition {
         }
     }
 
-    std::vector<hld_chain_slice> get_path(int32_t src, int32_t dst) const {
+    std::vector<hld_chain_slice> get_path(int32_t src, int32_t dst, bool except_lca) const {
         assert(0 <= src && src < size());
         assert(0 <= dst && dst < size());
         assert(_tree.tree_index(src) == _tree.tree_index(dst));
@@ -93,10 +93,14 @@ struct heavy_light_decomposition {
             auto dst_info = _info[(size_t)dst];
 
             if (src_info.chain_root == dst_info.chain_root) {
+                if (except_lca && src == dst)
+                    break;
+
+                auto offset = except_lca ? 1 : 0;
                 if (src_info.depth < dst_info.depth)
-                    path_left.push_back({src_info.dfs_index, dst_info.dfs_index + 1, false});
+                    path_left.push_back({src_info.dfs_index + offset, dst_info.dfs_index + 1, false});
                 else
-                    path_left.push_back({dst_info.dfs_index, src_info.dfs_index + 1, true});
+                    path_left.push_back({dst_info.dfs_index + offset, src_info.dfs_index + 1, true});
                 break;
             } else {
                 auto src_root_info = _info[(size_t)src_info.chain_root];
