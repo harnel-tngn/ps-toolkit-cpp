@@ -80,8 +80,8 @@ template <int64_t MOD> struct binomial_helper {
         k = std::min(k, n - k);
         mint mult = 1;
         for (const auto &factor : _factors) {
-            auto exp = _get_exp(factor.prime_divisor, n) - _get_exp(factor.prime_divisor, k) -
-                       _get_exp(factor.prime_divisor, n - k);
+            auto exp = _get_exp(factor.prime_divisor, n) - _get_exp(factor.prime_divisor, k)
+                       - _get_exp(factor.prime_divisor, n - k);
 
             mint mint_prime = factor.prime_divisor;
             mult *= mint_prime.pow(exp);

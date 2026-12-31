@@ -3,6 +3,7 @@ AllowShortFunctionsOnASingleLine: None
 BasedOnStyle: LLVM
 BinPackArguments: false
 BinPackParameters: false
+BreakBeforeBinaryOperators: NonAssignment
 ColumnLimit: 120
 IncludeBlocks: Regroup
 IncludeCategories:
