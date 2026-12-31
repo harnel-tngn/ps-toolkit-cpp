@@ -4,6 +4,7 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <vector>
 
 template <typename T> struct value_compressor {
@@ -13,6 +14,9 @@ template <typename T> struct value_compressor {
 
   public:
     value_compressor() : _compressed(true) {
+    }
+    explicit value_compressor(std::span<const T> span) : _compressed(false), _vec(span.begin(), span.end()) {
+        compress();
     }
     explicit value_compressor(int32_t capacity) : _compressed(true) {
         _vec.reserve((size_t)capacity);

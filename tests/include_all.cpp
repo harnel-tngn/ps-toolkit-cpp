@@ -28,6 +28,7 @@
 #include "library/op/commutative.hpp"
 #include "library/op/group_like.hpp"
 #include "library/op/lazyseg_op.hpp"
+#include "library/op/mars_seg.hpp"
 #include "library/op/monoid_like.hpp"
 #include "library/op/operations.hpp"
 #include "library/op/operations_lazyseg.hpp"
