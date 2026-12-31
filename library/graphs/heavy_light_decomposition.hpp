@@ -117,6 +117,20 @@ struct heavy_light_decomposition {
         return path_left;
     }
 
+    hld_chain_slice get_subtree(int32_t node) const {
+        assert(0 <= node && node < size());
+        auto node_info = _info[(size_t)node];
+        return {node_info.dfs_index, node_info.dfs_index + node_info.subtree_size, false};
+    }
+    bool is_ancestor(int32_t ancestor, int32_t child) const {
+        assert(0 <= ancestor && ancestor < size());
+        assert(0 <= child && child < size());
+        auto ancestor_info = _info[(size_t)ancestor];
+        auto child_info = _info[(size_t)child];
+        return ancestor_info.dfs_index <= child_info.dfs_index
+               && child_info.dfs_index < ancestor_info.dfs_index + ancestor_info.subtree_size;
+    }
+
     int32_t size() const {
         return (int32_t)_info.size();
     }
