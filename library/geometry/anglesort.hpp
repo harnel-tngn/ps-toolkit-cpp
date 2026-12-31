@@ -44,9 +44,17 @@ template <std::signed_integral T> struct anglesort {
 
             auto ccw = vector2d<T>::cross(vecl, vecr);
             if (tiebreak_by_distance && ccw == 0) {
-                if (vecl.dx != vecr.dx)
-                    return std::abs(vecl.dx) < std::abs(vecr.dx);
-                return std::abs(vecl.dy) < std::abs(vecr.dy);
+                if (vecl.dx != vecr.dx) {
+                    if (vecl.dx > 0)
+                        return vecl.dx < vecr.dx;
+                    else
+                        return vecl.dx > vecr.dx;
+                } else {
+                    if (vecl.dy > 0)
+                        return vecl.dy < vecr.dy;
+                    else
+                        return vecl.dy > vecr.dy;
+                }
             } else {
                 return ccw > 0;
             }
