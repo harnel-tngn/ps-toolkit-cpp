@@ -7,8 +7,8 @@
 #include <utility>
 #include <vector>
 
-#include "library/graphs/edge.hpp"
 #include "library/graphs/weighted_adjacent_graph.hpp"
+#include "library/graphs/weighted_edge.hpp"
 #include "library/graphs/weighted_tree.hpp"
 
 struct dfs_tree {

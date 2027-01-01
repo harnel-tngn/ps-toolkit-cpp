@@ -11,8 +11,8 @@
 #include <vector>
 
 #include "library/graphs/adjacent_graph.hpp"
-#include "library/graphs/edge.hpp"
 #include "library/graphs/weighted_adjacent_graph.hpp"
+#include "library/graphs/weighted_edge.hpp"
 
 struct weighted_tree {
   public:
