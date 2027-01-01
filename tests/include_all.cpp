@@ -17,6 +17,7 @@
 #include "library/graphs/weighted_adjacent_graph.hpp"
 #include "library/graphs/weighted_tree.hpp"
 #include "library/graphs/zero_one_bfs.hpp"
+#include "library/id_mapper/piecewise_mapper.hpp"
 #include "library/interval_compressor.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/moveset.hpp"

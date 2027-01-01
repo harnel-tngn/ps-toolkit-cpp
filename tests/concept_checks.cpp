@@ -2,6 +2,7 @@
 
 #include "library/container/block_vector.hpp"
 #include "library/container/insertable_vector.hpp"
+#include "library/id_mapper/piecewise_mapper.hpp"
 #include "library/modint/static_modint.hpp"
 #include "library/op/commutative.hpp"
 #include "library/op/concrete/lazyseg_sum.hpp"
@@ -43,3 +44,5 @@ static_assert(pow_table<twostep_pow_table<mint, 10>, mint>);
 
 template struct block_vector<int, 1024>;
 template struct insertable_vector<int, 1024>;
+
+template struct piecewise_mapper<int>;
