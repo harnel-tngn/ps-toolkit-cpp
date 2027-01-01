@@ -47,14 +47,14 @@ template <typename T> requires(std::is_integral_v<T> || std::is_scoped_enum_v<T>
         _size_sum += size;
     }
 
-    int32_t get_unified_index(T type, int32_t index) const {
+    int32_t get(T type, int32_t index) const {
         assert(index >= 0);
         auto it = _info_type.find({type, 0, 0});
         assert(it != _info_type.end() && index < it->size);
         return it->offset + index;
     }
 
-    auto from_unified_index(int32_t index) const {
+    auto get_inv(int32_t index) const {
         assert(0 <= index && index < _size_sum);
         auto it = _info_offset.lower_bound({{}, index, {}});
         assert(it != _info_offset.end());

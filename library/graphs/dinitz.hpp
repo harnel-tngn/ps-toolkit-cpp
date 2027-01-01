@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -22,6 +23,7 @@ struct dinitz {
 
     explicit dinitz(flow_graph &graph, int32_t source, int32_t sink)
         : _graph(graph), _level_graph((size_t)graph.size()), _work((size_t)graph.size()), _source(source), _sink(sink) {
+        assert(source != sink);
     }
 
     void _build_level_graph() {
@@ -107,11 +109,13 @@ struct dinitz {
   public:
     // note: will edit graph
     static int64_t max_flow(flow_graph &graph, const int32_t source, const int32_t sink) {
+        assert(source != sink);
         dinitz d(graph, source, sink);
         return d._max_flow();
     }
 
     static auto min_cut(flow_graph &graph, const int32_t source, const int32_t sink) {
+        assert(source != sink);
         dinitz d(graph, source, sink);
 
         auto max_flow = d._max_flow();
