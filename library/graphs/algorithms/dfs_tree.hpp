@@ -7,9 +7,9 @@
 #include <utility>
 #include <vector>
 
-#include "library/graphs/weighted_adjacent_graph.hpp"
-#include "library/graphs/weighted_edge.hpp"
-#include "library/graphs/weighted_tree.hpp"
+#include "library/graphs/edges/weighted_edge.hpp"
+#include "library/graphs/graphs/weighted_adjacent_graph.hpp"
+#include "library/graphs/graphs/weighted_tree.hpp"
 
 struct dfs_tree {
   private:

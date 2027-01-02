@@ -10,9 +10,9 @@
 #include <span>
 #include <vector>
 
-#include "library/graphs/adjacent_graph.hpp"
-#include "library/graphs/weighted_adjacent_graph.hpp"
-#include "library/graphs/weighted_edge.hpp"
+#include "library/graphs/edges/weighted_edge.hpp"
+#include "library/graphs/graphs/adjacent_graph.hpp"
+#include "library/graphs/graphs/weighted_adjacent_graph.hpp"
 
 struct weighted_tree {
   public:

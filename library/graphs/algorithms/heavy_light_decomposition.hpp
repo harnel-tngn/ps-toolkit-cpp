@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 
-#include "library/graphs/weighted_tree.hpp"
+#include "library/graphs/graphs/weighted_tree.hpp"
 
 struct hld_chain_slice {
     int32_t dfs_index_st_incl;

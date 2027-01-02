@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-#include "library/graphs/flow_graph.hpp"
+#include "library/graphs/graphs/flow_graph.hpp"
 
 struct dinitz {
   private:

@@ -6,7 +6,7 @@
 #include <span>
 #include <vector>
 
-#include "library/graphs/weighted_edge.hpp"
+#include "library/graphs/edges/weighted_edge.hpp"
 
 struct weighted_adjacent_graph {
   private:

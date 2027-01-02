@@ -6,7 +6,7 @@
 #include <stack>
 #include <vector>
 
-#include "library/graphs/adjacent_graph.hpp"
+#include "library/graphs/graphs/adjacent_graph.hpp"
 
 // note: scc indices are topologically sorted; for every edge u -> v, scc_indices[u] < scc_indices[v]
 inline auto get_scc_indices(const adjacent_graph &graph) {

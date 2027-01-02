@@ -8,8 +8,8 @@
 #include <queue>
 #include <vector>
 
+#include "library/graphs/graphs/weighted_flow_graph.hpp"
 #include "library/graphs/mcmf_result.hpp"
-#include "library/graphs/weighted_flow_graph.hpp"
 
 struct mcmf_spfa {
   private:
